@@ -688,3 +688,7 @@ img.vx.vx-white { opacity: .92; }
   .dm-vcard img { height: 78px; }
   .dm-agrid { grid-template-columns: minmax(0, 1fr); }
 }
+@media (min-width: 1081px) {
+  .dm-stage-live .dm-panels { padding-right: 150px; }
+  .dm-stage-live .dm-ebar { padding-right: 150px; }
+}
