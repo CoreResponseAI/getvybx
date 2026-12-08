@@ -6,7 +6,7 @@ Run from anywhere:  python3 tools/build.py            (writes next to this folde
 Brand rule: every visible "VYBX" becomes the compact wordmark (see logoize()).
 Write {{PLAIN_VYBX}} for an approved plain-text exception, {{WHITE_WORDMARK}} for the white wordmark.
 """
-import os, re, sys
+import hashlib, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -17,6 +17,7 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(HERE)
 COMPACT = "/assets/brand/compact/vybx-main-compact.png"
 SIGNIN = "https://live.getvybx.com/sign-in"
 CTA = "Schedule a Discovery Call"
+CSS_V = hashlib.md5(open(os.path.join(os.path.dirname(HERE), "assets", "site.css"), "rb").read()).hexdigest()[:8]
 SWOOSH = '<svg viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12 C 28 3, 66 1, 97 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'
 
 LABEL_TODAY, LABEL_SOON, LABEL_ROADMAP = "Available Today", "Coming Soon", "On the Roadmap"
@@ -89,7 +90,7 @@ def page(path, title, desc, body, current=None):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,600&family=Kaushan+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v={CSS_V}">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
