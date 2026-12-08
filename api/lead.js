@@ -1,4 +1,5 @@
-// VYBX website lead form ("Start your event" inquiries from the VYBX Live page).
+// VYBX website lead forms: "Schedule a Discovery Call" (kind=discovery) and
+// "Start your event" on the VYBX Live page (kind=event).
 // Runs as a Vercel Function inside the getvybx website project only.
 // No database and no connection to the VYBX Live app: it validates the
 // submission, filters spam, and emails the lead through Resend from the
@@ -12,6 +13,7 @@
 
 const ALLOWED_HOSTS = [/^(www\.)?getvybx\.com$/, /^getvybx(-[a-z0-9-]+)?\.vercel\.app$/, /^localhost(:\d+)?$/];
 const SIZES = ["Under 100", "100–500", "500–2,000", "2,000+"];
+const SOLUTIONS = { live: "VYBX Live", engage: "VYBX Engage", connect: "VYBX Connect", unsure: "Not sure yet" };
 const GUEST_LIST = ["", "Yes, in a spreadsheet", "Not yet", "Not sure"];
 const MIN_FILL_MS = 3000;        // humans take longer than this to fill the form
 const MAX_AGE_MS = 24 * 3600e3;  // stale or replayed page loads
@@ -56,7 +58,7 @@ function reply(req, res, status, payload) {
   const wantsJson = String(req.headers.accept || "").includes("application/json");
   if (wantsJson) return res.status(status).json(payload);
   // No-JavaScript fallback: plain redirects
-  res.setHeader("Location", payload.ok ? "/thanks/" : "/live/?form=error#pilot");
+  res.setHeader("Location", payload.ok ? "/thanks/" : "/contact/?form=error#call");
   return res.status(303).end();
 }
 
@@ -84,6 +86,7 @@ module.exports = async (req, res) => {
     return reply(req, res, 400, { ok: false, error: "Please confirm you're not a robot and try again." });
   }
 
+  const kind = b.kind === "discovery" ? "discovery" : "event";
   const lead = {
     name: oneLine(b.name, 120),
     organization: oneLine(b.organization, 160),
@@ -94,6 +97,9 @@ module.exports = async (req, res) => {
     size: oneLine(b.attendance, 30),
     venue: oneLine(b.venue, 160),
     guestList: oneLine(b.guest_list, 40),
+    solution: oneLine(b.solution, 20),
+    goals: clean(b.goals, 2000),
+    availability: oneLine(b.availability, 160),
   };
 
   const errors = {};
@@ -101,12 +107,20 @@ module.exports = async (req, res) => {
   if (lead.organization.length < 2) errors.organization = "Please enter your organization.";
   if (!EMAIL_RE.test(lead.email)) errors.email = "Please enter a valid email address.";
   if (lead.phone && !/^[0-9+().\-\s]{7,40}$/.test(lead.phone)) errors.phone = "Please check the phone number.";
-  if (lead.eventName.length < 2) errors.event_name = "Please enter your event's name.";
-  if (lead.date.length < 2) errors.event_date = "Please enter an approximate date.";
-  if (!SIZES.includes(lead.size)) errors.attendance = "Please choose an attendance range.";
-  if (!GUEST_LIST.includes(lead.guestList)) errors.guest_list = "Please choose an option.";
   const linky = /https?:\/\/|www\./i;
-  ["name", "organization", "eventName", "venue"].forEach((k) => { if (linky.test(lead[k])) errors[k === "eventName" ? "event_name" : k] = "Please remove links."; });
+  ["name", "organization"].forEach((k) => { if (linky.test(lead[k])) errors[k] = "Please remove links."; });
+  if (kind === "event") {
+    if (lead.eventName.length < 2) errors.event_name = "Please enter your event's name.";
+    if (lead.date.length < 2) errors.event_date = "Please enter an approximate date.";
+    if (!SIZES.includes(lead.size)) errors.attendance = "Please choose an attendance range.";
+    if (!GUEST_LIST.includes(lead.guestList)) errors.guest_list = "Please choose an option.";
+    if (linky.test(lead.eventName)) errors.event_name = "Please remove links.";
+    if (linky.test(lead.venue)) errors.venue = "Please remove links.";
+  } else {
+    if (!SOLUTIONS[lead.solution]) errors.solution = "Please choose a solution.";
+    if ((lead.goals.match(/https?:\/\/|www\./gi) || []).length > 2) errors.goals = "Please remove links from your message.";
+    if (linky.test(lead.availability)) errors.availability = "Please remove links.";
+  }
   if (Object.keys(errors).length) return reply(req, res, 422, { ok: false, error: "Please fix the highlighted fields.", errors });
 
   const key = process.env.RESEND_API_KEY;
@@ -115,12 +129,14 @@ module.exports = async (req, res) => {
     return reply(req, res, 503, { ok: false, error: "We couldn't send your request right now. Please email support@getvybx.com." });
   }
 
-  const rows = [
-    ["Name", lead.name], ["Organization", lead.organization], ["Email", lead.email], ["Phone", lead.phone || "—"],
-    ["Event name", lead.eventName], ["Approximate date", lead.date], ["Expected attendance", lead.size],
-    ["Venue", lead.venue || "—"], ["Guest list", lead.guestList || "—"], ["Page", "VYBX Live, Start your event (getvybx.com/live)"],
-  ];
-  const html = `<h2 style="font-family:sans-serif">New VYBX Live event inquiry</h2><table cellpadding="8" style="font-family:sans-serif;border-collapse:collapse">${rows
+  const contactRows = [["Name", lead.name], ["Organization", lead.organization], ["Email", lead.email], ["Phone", lead.phone || "—"]];
+  const rows = kind === "event"
+    ? [...contactRows, ["Event name", lead.eventName], ["Approximate date", lead.date], ["Expected attendance", lead.size],
+       ["Venue", lead.venue || "—"], ["Guest list", lead.guestList || "—"], ["Page", "VYBX Live, Start your event"]]
+    : [...contactRows, ["Solution", SOLUTIONS[lead.solution]], ["Goals", lead.goals || "—"], ["Best times", lead.availability || "—"], ["Page", "Schedule a Discovery Call"]];
+  const heading = kind === "event" ? "New VYBX Live event inquiry" : "New discovery call request";
+  const subject = kind === "event" ? `Start your event: ${lead.eventName} (${lead.organization})` : `Discovery call: ${lead.organization} (${SOLUTIONS[lead.solution]})`;
+  const html = `<h2 style="font-family:sans-serif">${esc(heading)}</h2><table cellpadding="8" style="font-family:sans-serif;border-collapse:collapse">${rows
     .map(([k, v]) => `<tr><td style="color:#555;vertical-align:top"><b>${k}</b></td><td style="white-space:pre-wrap">${esc(v)}</td></tr>`).join("")}</table>`;
   const text = rows.map(([k, v]) => `${k}: ${v}`).join("\n");
 
@@ -132,9 +148,9 @@ module.exports = async (req, res) => {
         from: process.env.LEAD_FROM || "VYBX Website <notifications@getvybx.com>",
         to: [process.env.LEAD_TO || "abdul@gocoreai.co"],
         reply_to: lead.email,
-        subject: `Start your event: ${lead.eventName} (${lead.organization})`,
+        subject,
         html, text,
-        tags: [{ name: "source", value: "website_start_event" }],
+        tags: [{ name: "source", value: kind === "event" ? "website_start_event" : "website_discovery_call" }],
       }),
     });
     if (!r.ok) {
@@ -146,6 +162,6 @@ module.exports = async (req, res) => {
     return reply(req, res, 502, { ok: false, error: "We couldn't send your request right now. Please email support@getvybx.com." });
   }
 
-  console.log("lead: sent", { org: lead.organization, size: lead.size });
+  console.log("lead: sent", { kind, org: lead.organization });
   return reply(req, res, 200, { ok: true });
 };

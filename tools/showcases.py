@@ -1,0 +1,141 @@
+# Interactive sample experiences for getvybx.com (pure HTML/CSS + a tiny tab script).
+# All names, places and numbers are fictional. Features that are not built yet carry a
+# "Concept" tag; everything else matches the VYBX production apps as of Dec 2026.
+
+CONCEPT = '<span class="dm-concept">Concept</span>'
+
+def _tabs(prefix, tabs):
+    btns = []
+    for i, (key, label, concept) in enumerate(tabs):
+        sel = "true" if i == 0 else "false"
+        c = ' <span class="dm-dot" title="Concept"></span>' if concept else ""
+        btns.append(f'<button type="button" role="tab" id="{prefix}-t-{key}" aria-controls="{prefix}-p-{key}" aria-selected="{sel}" tabindex="{0 if i == 0 else -1}" data-tab="{key}">{label}{c}</button>')
+    return '<div class="dm-tabs" role="tablist">' + "".join(btns) + "</div>"
+
+def _panel(prefix, key, body, first=False, concept_note=None):
+    hidden = "" if first else " hidden"
+    note = f'<p class="dm-note">{CONCEPT} {concept_note}</p>' if concept_note else ""
+    return f'<section class="dm-panel" role="tabpanel" id="{prefix}-p-{key}" aria-labelledby="{prefix}-t-{key}" data-panel="{key}"{hidden}>{note}{body}</section>'
+
+def _frame(url, inner, cls=""):
+    return (f'<div class="dm-browser {cls}"><div class="dm-bar"><span></span><span></span><span></span>'
+            f'<p class="dm-url">{url}</p></div><div class="dm-screen">{inner}</div></div>')
+
+def _phone(inner, cls=""):
+    return f'<div class="dm-phone {cls}"><div class="dm-notch"></div><div class="dm-pscreen">{inner}</div></div>'
+
+def _legend(text):
+    return f'<p class="dm-legend"><span class="dm-sample">Sample experience</span> {text}</p>'
+
+# ---------------------------------------------------------------- VYBX Live
+def live_demo(pid="lv", phones=True):
+    tabs = [("welcome", "Welcome", False), ("schedule", "Schedule", False), ("vendors", "Vendors", False),
+            ("food", "Food", False), ("attractions", "Attractions", True), ("map", "Map", False), ("passport", "Passport", True)]
+    welcome = """
+<div class="dm-hero"><p class="dm-kicker">Sat, May 16 · Riverside Park</p><h4>Welcome to Riverside Spring Festival</h4><p>Music, makers and local food along the river. Free and open to all.</p></div>
+<div class="dm-row3">
+<div class="dm-card dm-now"><p class="dm-k">Happening now</p><b>River Stage · Blue Ridge Trio</b><span>Until 1:30 PM</span></div>
+<div class="dm-card"><p class="dm-k">Update from organizers</p><b>Kids' craft tent moved to Zone C</b><span>12 min ago</span></div>
+<div class="dm-card"><p class="dm-k">You're checked in</p><b>Party of 4 · Welcome, Maya!</b><span>Thanks for coming</span></div>
+</div>
+<div class="dm-row4"><div class="dm-tile">Schedule</div><div class="dm-tile">Vendors</div><div class="dm-tile">Food</div><div class="dm-tile">Map</div></div>"""
+    sched_rows = [("11:00 AM", "Opening welcome", "River Stage", "Main"), ("11:30 AM", "Pottery demo", "Makers Tent", "Hands-on"),
+                  ("12:30 PM", "Blue Ridge Trio", "River Stage", "Music"), ("1:00 PM", "Kids' craft hour", "Zone C", "Family"),
+                  ("2:00 PM", "Chef cook-off", "Food Court", "Food"), ("4:00 PM", "Lantern walk", "River Walk", "Evening")]
+    schedule = '<div class="dm-chips"><span class="on">All</span><span>Music</span><span>Family</span><span>Food</span></div><ul class="dm-list">' + "".join(
+        f'<li><time>{t}</time><div><b>{n}</b><span>{p}</span></div><em>{c}</em></li>' for t, n, p, c in sched_rows) + "</ul>"
+    vend = [("Okafor Coffee Roasters", "Coffee & tea", "B12", "#6d3fd1"), ("Martínez Woodworks", "Handmade goods", "A04", "#2f6aa0"),
+            ("Main St. Books", "Books", "A09", "#147a4a"), ("Riverside Arts", "Nonprofit", "C02", "#d9468f"),
+            ("Green Acre Farm", "Local produce", "D07", "#b45309"), ("Little Loom Studio", "Textiles", "A15", "#7c3aed")]
+    vendors = '<div class="dm-search">Search vendors, booths or categories</div><div class="dm-grid">' + "".join(
+        f'<div class="dm-vendor"><span class="dm-av" style="background:{c}">{n[0]}</span><div><b>{n}</b><span>{k} · Booth {b}</span></div><button type="button" class="dm-save" aria-label="Save {n}">Save</button></div>'
+        for n, k, b, c in vend) + "</div>"
+    foods = [("Pho Riverside", "Vietnamese · Booth F03", "Vegetarian options"), ("Smoke & Oak BBQ", "Barbecue · Booth F05", "Gluten-free sides"),
+             ("Sweet Spoon Creamery", "Ice cream · Booth F08", "Dairy-free sorbet"), ("Taco Norte", "Mexican · Booth F11", "Vegan tacos")]
+    food = '<div class="dm-chips"><span class="on">All food</span><span>Vegetarian</span><span>Dessert</span></div><ul class="dm-list dm-food">' + "".join(
+        f'<li><div><b>{n}</b><span>{d}</span></div><em>{t}</em></li>' for n, d, t in foods) + "</ul>"
+    attr = [("Historic Mill & Museum", "Landmark · 6 min walk", "Open until 5 PM"), ("River Walk Art Trail", "Outdoor art · 3 min walk", "12 murals"),
+            ("Old Town Square", "Shops & cafés · 9 min walk", "Festival discounts"), ("Heron Point Overlook", "Scenic view · 12 min walk", "Best at sunset")]
+    attractions = '<ul class="dm-list">' + "".join(f'<li><div><b>{n}</b><span>{d}</span></div><em>{t}</em></li>' for n, d, t in attr) + "</ul>"
+    mapsvg = """<svg class="dm-map" viewBox="0 0 520 260" role="img" aria-label="Sample festival map with stage, vendor rows, food court and family zone">
+<rect x="0" y="0" width="520" height="260" rx="14" fill="#eef1f5"/>
+<path d="M0 214 C120 190 220 240 330 212 S470 190 520 205 V260 H0Z" fill="#cfe3f5"/>
+<rect x="24" y="24" width="120" height="70" rx="10" fill="#e9ddff"/><text x="84" y="64" text-anchor="middle">River Stage</text>
+<rect x="170" y="24" width="150" height="34" rx="8" fill="#fde7f3"/><text x="245" y="46" text-anchor="middle">Vendors · Row A</text>
+<rect x="170" y="70" width="150" height="34" rx="8" fill="#fde7f3"/><text x="245" y="92" text-anchor="middle">Vendors · Row B</text>
+<rect x="346" y="24" width="150" height="80" rx="10" fill="#fff1d6"/><text x="421" y="68" text-anchor="middle">Food Court</text>
+<rect x="24" y="118" width="140" height="64" rx="10" fill="#dcfce7"/><text x="94" y="155" text-anchor="middle">Zone C · Family</text>
+<rect x="190" y="124" width="110" height="52" rx="10" fill="#e0e7ff"/><text x="245" y="155" text-anchor="middle">Help &amp; First Aid</text>
+<circle cx="245" cy="47" r="7" fill="#6d3fd1"/><circle cx="421" cy="56" r="7" fill="#d9468f"/>
+</svg><p class="dm-cap">Tap a zone to see who's there. Your saved booths are highlighted.</p>"""
+    passport = """<div class="dm-pass"><div class="dm-pts"><b>120</b><span>of 200 points</span><div class="dm-meter"><i style="width:60%"></i></div><p>80 points to a free festival poster</p></div>
+<div class="dm-stamps"><span class="got">Coffee</span><span class="got">Books</span><span class="got">Art Trail</span><span>Mill</span><span>Farm</span><span>Square</span></div></div>"""
+    panels = (_panel(pid, "welcome", welcome, True) + _panel(pid, "schedule", schedule) + _panel(pid, "vendors", vendors) +
+              _panel(pid, "food", food) + _panel(pid, "attractions", attractions, concept_note="Destination guides to restaurants, attractions and landmarks are planned.") +
+              _panel(pid, "map", mapsvg) + _panel(pid, "passport", passport, concept_note="Digital passports with points and rewards are planned."))
+    inner = '<div class="dm-app dm-live"><div class="dm-ebar"><span class="dm-elogo">RSF</span><b>Riverside Spring Festival</b><span class="dm-pill">Live today</span></div>' + _tabs(pid, tabs) + f'<div class="dm-panels">{panels}</div></div>'
+    desk = _frame("riversidefestival · {{PLAIN_VYBX}} Live", inner)
+    ph = ""
+    if phones:
+        biz = """<div class="dm-ptop">Riverside Spring Festival</div><div class="dm-biz"><span class="dm-av lg" style="background:#6d3fd1">O</span><h5>Okafor Coffee Roasters</h5><p>Coffee &amp; tea · Booth B12</p>
+<p class="dm-about">Small-batch coffee roasted in Old Town. Try the festival cold brew.</p>
+<div class="dm-actions"><span class="dm-b">Save</span><span class="dm-b ghost">Find on map</span></div>
+<div class="dm-stampbox"><span class="dm-concept">Concept</span> Passport stamp here: +20 points</div></div>"""
+        vp = """<div class="dm-ptop">My Passport <span class="dm-concept">Concept</span></div><div class="dm-pass sm"><div class="dm-pts"><b>120</b><span>points</span><div class="dm-meter"><i style="width:60%"></i></div><p>Next reward at 200</p></div>
+<div class="dm-stamps"><span class="got">Coffee</span><span class="got">Books</span><span class="got">Art Trail</span><span>Mill</span><span>Farm</span><span>Square</span></div></div>"""
+        ph = f'<div class="dm-phones">{_phone(biz, "p1")}{_phone(vp, "p2")}</div>'
+    legend = _legend('Fictional festival. Tap the tabs to explore. Items marked <span class="dm-concept">Concept</span> are planned, not yet available.')
+    return f'<div class="dm dm-stage-live" data-demo>{desk}{ph}</div>{legend}'
+
+# ---------------------------------------------------------------- VYBX Engage
+def engage_demo(pid="en"):
+    tabs = [("directory", "Member directory", False), ("profile", "Member profile", False), ("referrals", "Referrals", False), ("messages", "Messages", True)]
+    members = [("Daniel Okafor", "Okafor Coffee Roasters", "Food & beverage", "#6d3fd1"), ("Priya Shah", "Riverside Arts", "Nonprofit", "#d9468f"),
+               ("Luis Martínez", "Martínez Woodworks", "Manufacturing", "#2f6aa0"), ("Grace Thompson", "Main St. Books", "Retail", "#147a4a"),
+               ("Kevin Nguyen", "Nguyen CPA Group", "Finance", "#b45309"), ("Aisha Bello", "Bello Realty", "Real estate", "#7c3aed")]
+    directory = '<div class="dm-search">Search members by name, business or industry</div><div class="dm-chips"><span class="on">All industries</span><span>Food &amp; beverage</span><span>Finance</span><span>Nonprofit</span></div><div class="dm-grid">' + "".join(
+        f'<div class="dm-vendor"><span class="dm-av" style="background:{c}">{n[0]}</span><div><b>{n}</b><span>{b} · {i}</span></div></div>' for n, b, i, c in members) + "</div>"
+    profile = """<div class="dm-prof"><span class="dm-av lg" style="background:#b45309">K</span><div><h5>Kevin Nguyen</h5><p>Owner · Nguyen CPA Group</p><p class="dm-tags"><span>Finance</span><span>Small business tax</span><span>Member since 2021</span></p></div></div>
+<p class="dm-about">Helps local owners with bookkeeping, payroll and tax planning. Looking to meet commercial lenders and HR consultants.</p>
+<div class="dm-actions"><span class="dm-b">Send a referral</span><span class="dm-b ghost">Visit website</span></div>"""
+    refs = [("Aisha Bello → Kevin Nguyen", "Bookkeeping for a new property client", "Sent"), ("Kevin Nguyen → Luis Martínez", "Custom shelving for a client office", "Closed: won"),
+            ("Priya Shah → Daniel Okafor", "Coffee for the spring gala", "In progress")]
+    referrals = '<div class="dm-row3"><div class="dm-card"><p class="dm-k">Referrals this quarter</p><b class="dm-big">42</b></div><div class="dm-card"><p class="dm-k">Closed business</p><b class="dm-big">17</b></div><div class="dm-card"><p class="dm-k">Members active</p><b class="dm-big">86%</b></div></div><ul class="dm-list">' + "".join(
+        f'<li><div><b>{a}</b><span>{d}</span></div><em>{s}</em></li>' for a, d, s in refs) + "</ul>"
+    messages = '<ul class="dm-list"><li><div><b>Grace Thompson</b><span>Loved your talk at the breakfast. Coffee next week?</span></div><em>2h</em></li><li><div><b>Chamber staff</b><span>Reminder: Business After Hours is Thursday at 5:30.</span></div><em>1d</em></li></ul>'
+    panels = (_panel(pid, "directory", directory, True) + _panel(pid, "profile", profile) + _panel(pid, "referrals", referrals) +
+              _panel(pid, "messages", messages, concept_note="In-app member messaging is planned."))
+    inner = '<div class="dm-app"><div class="dm-ebar"><span class="dm-elogo">RBA</span><b>Riverside Business Association</b><span class="dm-pill">Members</span></div>' + _tabs(pid, tabs) + f'<div class="dm-panels">{panels}</div></div>'
+    legend = _legend('Fictional association and members. Numbers are illustrative. <span class="dm-concept">Concept</span> items are planned.')
+    return f'<div class="dm" data-demo>{_frame("members.riversidebusiness · {{PLAIN_VYBX}} Engage", inner)}</div>{legend}'
+
+# ---------------------------------------------------------------- VYBX Connect
+def connect_demo(pid="cn"):
+    cats = [("housing", "Housing help"), ("food", "Food"), ("clothing", "Clothing"), ("family", "Family services"), ("health", "Health & support"), ("safety", "Safety & support")]
+    tabs = [(k, l, False) for k, l in cats]
+    data = {
+        "housing": [("Riverside Housing Partners", "Rental and utility assistance", "Mon–Fri 9–5 · Walk-ins Tue"), ("Hope Street Shelter", "Emergency shelter", "Open 24 hours")],
+        "food": [("Riverside Community Pantry", "Groceries, no ID needed", "Wed 3–7 · Sat 9–12"), ("St. Luke's Hot Meals", "Free dinner", "Daily 5–6:30 PM")],
+        "clothing": [("Second Look Closet", "Clothing and shoes for all ages", "Thu 10–4"), ("Coats for Kids", "Winter coats, sizes 2–16", "Nov–Feb, Sat 10–2")],
+        "family": [("Little Steps Family Center", "Parenting support and child care referrals", "Mon–Thu 9–6"), ("Riverside Library Help Desk", "Forms, job search and digital help", "Daily 10–8")],
+        "health": [("Riverside Free Clinic", "Primary care, sliding scale", "Tue & Thu evenings"), ("Neighbor Recovery Line", "Peer support, call or text", "Every day 8 AM–10 PM")],
+        "safety": [("Safe Harbor Helpline", "Confidential support, call or text", "24 hours a day"), ("Legal Aid Partners", "Protective orders and legal advice", "Mon–Fri 9–5")],
+    }
+    panels = ""
+    for i, (k, label) in enumerate(cats):
+        rows = "".join(f'<li><div><b>{n}</b><span>{d}</span><span class="dm-hours">{h}</span></div><span class="dm-b sm">Call</span></li>' for n, d, h in data[k])
+        extra = ""
+        if k == "safety":
+            extra = '<div class="dm-safe"><span class="dm-exit">Quick exit</span><p>No account, no sign-in, and nothing saved about your visit. Use Quick exit to leave this page instantly.</p></div>'
+        panels += _panel(pid, k, extra + f'<ul class="dm-list dm-res">{rows}</ul>', i == 0)
+    inner = ('<div class="dm-app dm-connect"><div class="dm-ebar"><span class="dm-elogo">RC</span><b>Riverside Community Resource Guide</b><span class="dm-pill">No sign-in needed</span></div>'
+             '<div class="dm-search">What do you need help with?</div>' + _tabs(pid, tabs) + f'<div class="dm-panels">{panels}</div></div>')
+    legend = _legend('<span class="dm-concept">Concept</span> Year-round resource guide with fictional organizations. The "Find help today" resource spotlight inside VYBX Live events is available today.')
+    return f'<div class="dm" data-demo>{_frame("help.riverside · {{PLAIN_VYBX}} Connect", inner)}</div>{legend}'
+
+DEMO_JS = """<script>(function(){document.querySelectorAll('[data-demo]').forEach(function(d){
+var tabs=[].slice.call(d.querySelectorAll('[role=tab]'));
+function sel(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;var p=d.querySelector('#'+x.getAttribute('aria-controls'));if(p)p.hidden=!on;});}
+tabs.forEach(function(t,i){t.addEventListener('click',function(){sel(t);});t.addEventListener('keydown',function(e){var n=null;if(e.key==='ArrowRight')n=tabs[(i+1)%tabs.length];if(e.key==='ArrowLeft')n=tabs[(i-1+tabs.length)%tabs.length];if(n){e.preventDefault();sel(n);n.focus();}});});
+d.querySelectorAll('.dm-save').forEach(function(b){b.addEventListener('click',function(){var s=b.classList.toggle('on');b.textContent=s?'Saved':'Save';});});
+});})();</script>"""
