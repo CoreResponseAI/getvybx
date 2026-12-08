@@ -28,35 +28,64 @@ def _legend(text):
     return f'<p class="dm-legend"><span class="dm-sample">Sample experience</span> {text}</p>'
 
 # ---------------------------------------------------------------- VYBX Live
+# Photos: Unsplash License (free commercial use, no attribution required), served from the Unsplash CDN.
+# Sources are listed in tools/IMAGE-SOURCES.md. No Festival of Good photography or branding is used.
+U = {
+    "hero": "photo-1786627234198-c9324e4f67b4", "facepaint": "photo-1764662367028-9d70a9942d95", "facepaint2": "photo-1514793302631-293f95fcd7e7",
+    "coffee": "photo-1495474472287-4d71bcdd2085", "wood": "photo-1766933330352-81ff095ad04a", "books": "photo-1774070231417-4bf4d2025878",
+    "farm": "photo-1687199129802-3e4cc27baac0", "textiles": "photo-1780767571176-6e173e76593d",
+    "pho": "photo-1582878826629-29b7ad1cdc43", "bbq": "photo-1626323107927-008ae2828ab6", "icecream": "photo-1718810125230-e8e2271354f5",
+    "tacos": "photo-1768716575089-7ba787da9afb", "mill": "photo-1696586319891-e6545ba39c2c", "mural": "photo-1769265114376-50b2a7528258",
+    "square": "photo-1696699651613-b81a429a0fec", "overlook": "photo-1664762822796-d96e69c7d506",
+}
+
+def img(key, w, h, alt="", cls="", eager=False):
+    base = f"https://images.unsplash.com/{U[key]}?fit=crop&auto=format&q=60"
+    src = f"{base}&w={w}&h={h}"
+    srcset = f"{src} 1x, {base}&w={w*2}&h={h*2}&q=45 2x"
+    load = 'loading="eager" fetchpriority="high"' if eager else 'loading="lazy"'
+    a = f'alt="{alt}"' if alt else 'alt="" aria-hidden="true"'
+    return f'<img class="{cls}" src="{src}" srcset="{srcset}" width="{w}" height="{h}" {a} {load} decoding="async">'
+
 def live_demo(pid="lv", phones=True):
     tabs = [("welcome", "Welcome", False), ("schedule", "Schedule", False), ("vendors", "Vendors", False),
             ("food", "Food", False), ("attractions", "Attractions", True), ("map", "Map", False), ("passport", "Passport", True)]
-    welcome = """
-<div class="dm-hero"><p class="dm-kicker">Sat, May 16 · Main Street &amp; Town Green</p><h4>Welcome to Main Street Community Festival</h4><p>Music, makers and local food on Main Street. Free and open to all.</p></div>
+    welcome = f"""
+<div class="dm-photohero">
+{img("hero", 1000, 400, "Families and colorful market stalls on a festival street", "dm-ph-bg", eager=True)}
+<div class="dm-ph-shade"></div>
+<div class="dm-ph-copy">
+<p class="dm-ph-badge">Free · All ages</p>
+<h4>Main Street<br>Community Festival</h4>
+<p class="dm-ph-meta">Sat, May 16 · 11 AM–6 PM<br>Main Street &amp; Town Green</p>
+</div>
+<div class="dm-ph-insets">{img("facepaint", 150, 110, "Child with butterfly face paint", "dm-inset", eager=True)}{img("tacos", 150, 110, "Tacos from a festival food vendor", "dm-inset", eager=True)}</div>
+<div class="dm-ph-bunting" aria-hidden="true"></div>
+</div>
 <div class="dm-row3">
 <div class="dm-card dm-now"><p class="dm-k">Happening now</p><b>Town Green Stage · Blue Ridge Trio</b><span>Until 1:30 PM</span></div>
-<div class="dm-card"><p class="dm-k">Update from organizers</p><b>Kids' craft tent moved to Zone C</b><span>12 min ago</span></div>
+<div class="dm-card"><p class="dm-k">Update from organizers</p><b>Kids' face painting moved to Zone C</b><span>12 min ago</span></div>
 <div class="dm-card"><p class="dm-k">You're checked in</p><b>Party of 4 · Welcome, Maya!</b><span>Thanks for coming</span></div>
-</div>
-<div class="dm-row4"><div class="dm-tile">Schedule</div><div class="dm-tile">Vendors</div><div class="dm-tile">Food</div><div class="dm-tile">Map</div></div>"""
-    sched_rows = [("11:00 AM", "Opening welcome", "Town Green Stage", "Main"), ("11:30 AM", "Pottery demo", "Makers Tent", "Hands-on"),
-                  ("12:30 PM", "Blue Ridge Trio", "Town Green Stage", "Music"), ("1:00 PM", "Kids' craft hour", "Zone C", "Family"),
-                  ("2:00 PM", "Chef cook-off", "Food Court", "Food"), ("4:00 PM", "Lantern walk", "Main Street", "Evening")]
-    schedule = '<div class="dm-chips"><span class="on">All</span><span>Music</span><span>Family</span><span>Food</span></div><ul class="dm-list">' + "".join(
-        f'<li><time>{t}</time><div><b>{n}</b><span>{p}</span></div><em>{c}</em></li>' for t, n, p, c in sched_rows) + "</ul>"
-    vend = [("The Daily Grind Coffee Co.", "Coffee & tea", "B12", "#6d3fd1"), ("Martínez Woodworks", "Handmade goods", "A04", "#2f6aa0"),
-            ("Main St. Books", "Books", "A09", "#147a4a"), ("Riverside Arts", "Nonprofit", "C02", "#d9468f"),
-            ("Green Acre Farm", "Local produce", "D07", "#b45309"), ("Little Loom Studio", "Textiles", "A15", "#7c3aed")]
-    vendors = '<div class="dm-search">Search vendors, booths or categories</div><div class="dm-grid">' + "".join(
-        f'<div class="dm-vendor"><span class="dm-av" style="background:{c}">{n[0]}</span><div><b>{n}</b><span>{k} · Booth {b}</span></div><button type="button" class="dm-save" aria-label="Save {n}">Save</button></div>'
-        for n, k, b, c in vend) + "</div>"
-    foods = [("Pho Main Street", "Vietnamese · Booth F03", "Vegetarian options"), ("Smoke & Oak BBQ", "Barbecue · Booth F05", "Gluten-free sides"),
-             ("Sweet Spoon Creamery", "Ice cream · Booth F08", "Dairy-free sorbet"), ("Taco Norte", "Mexican · Booth F11", "Vegan tacos")]
+</div>"""
+    sched_rows = [("11:00 AM", "Opening welcome", "Town Green Stage", "Main stage", "main"), ("11:30 AM", "Pottery demo", "Makers Tent", "Hands-on", "hands"),
+                  ("12:30 PM", "Blue Ridge Trio", "Town Green Stage", "Live music", "music"), ("1:00 PM", "Kids' face painting & crafts", "Zone C", "Family", "family"),
+                  ("2:00 PM", "Chef cook-off", "Food Court", "Food", "food"), ("6:00 PM", "Lantern walk", "Main Street", "Evening", "evening")]
+    schedule = '<div class="dm-chips"><span class="on">All</span><span>Live music</span><span>Family</span><span>Food</span></div><ul class="dm-list dm-sched">' + "".join(
+        f'<li class="k-{k}{" is-now" if n == "Blue Ridge Trio" else ""}"><time>{t}</time><div><b>{n}</b><span>{p}</span></div><em>{"Now" if n == "Blue Ridge Trio" else c}</em></li>' for t, n, p, c, k in sched_rows) + "</ul>"
+    vend = [("The Daily Grind Coffee Co.", "Coffee & tea", "B12", "coffee"), ("Martínez Woodworks", "Handmade goods", "A04", "wood"),
+            ("Main St. Books", "Books", "A09", "books"), ("Riverside Arts", "Kids' face painting", "C02", "facepaint2"),
+            ("Green Acre Farm", "Local produce", "D07", "farm"), ("Little Loom Studio", "Arts &amp; crafts", "A15", "textiles")]
+    vendors = '<div class="dm-search">Search vendors, booths or categories</div><div class="dm-vgrid">' + "".join(
+        f'<div class="dm-vcard">{img(k2, 240, 120)}<div class="dm-vbody"><div><b>{n}</b><span>{k} · Booth {b}</span></div><button type="button" class="dm-save" aria-label="Save {n}">Save</button></div></div>'
+        for n, k, b, k2 in vend) + "</div>"
+    foods = [("Pho Main Street", "Vietnamese · Booth F03", "Vegetarian options", "pho"), ("Smoke &amp; Oak BBQ", "Barbecue · Booth F05", "Gluten-free sides", "bbq"),
+             ("Sweet Spoon Creamery", "Ice cream · Booth F08", "Dairy-free sorbet", "icecream"), ("Taco Norte", "Mexican · Booth F11", "Vegan tacos", "tacos")]
     food = '<div class="dm-chips"><span class="on">All food</span><span>Vegetarian</span><span>Dessert</span></div><ul class="dm-list dm-food">' + "".join(
-        f'<li><div><b>{n}</b><span>{d}</span></div><em>{t}</em></li>' for n, d, t in foods) + "</ul>"
-    attr = [("Historic Mill & Museum", "Landmark · 6 min walk", "Open until 5 PM"), ("Main Street Art Trail", "Outdoor art · 3 min walk", "12 murals"),
-            ("Old Town Square", "Shops & cafés · 9 min walk", "Festival discounts"), ("Heron Point Overlook", "Scenic view · 12 min walk", "Best at sunset")]
-    attractions = '<ul class="dm-list">' + "".join(f'<li><div><b>{n}</b><span>{d}</span></div><em>{t}</em></li>' for n, d, t in attr) + "</ul>"
+        f'<li>{img(k, 72, 56, cls="dm-thumb")}<div><b>{n}</b><span>{d}</span></div><em>{t}</em></li>' for n, d, t, k in foods) + "</ul>"
+    attr = [("Historic Mill &amp; Museum", "Landmark · 6 min walk", "Open until 5 PM", "mill"), ("Main Street Art Trail", "Outdoor art · 3 min walk", "12 murals", "mural"),
+            ("Old Town Square", "Shops &amp; cafés · 9 min walk", "Festival discounts", "square"), ("Heron Point Overlook", "Scenic river view · 12 min walk", "Best at sunset", "overlook")]
+    attractions = '<div class="dm-agrid">' + "".join(
+        f'<div class="dm-acard">{img(k, 240, 130)}<div class="dm-vbody"><div><b>{n}</b><span>{d}</span></div><em>{t}</em></div></div>' for n, d, t, k in attr) + "</div>"
     mapsvg = """<svg class="dm-map" viewBox="0 0 520 260" role="img" aria-label="Sample Main Street Community Festival map with stage, vendor rows, food court and family zone">
 <rect x="0" y="0" width="520" height="260" rx="14" fill="#eef1f5"/>
 <path d="M0 214 C120 190 220 240 330 212 S470 190 520 205 V260 H0Z" fill="#cfe3f5"/>
@@ -77,7 +106,7 @@ def live_demo(pid="lv", phones=True):
     desk = _frame("mainstreetfestival · {{PLAIN_VYBX}} Live", inner)
     ph = ""
     if phones:
-        biz = """<div class="dm-ptop">Main Street Community Festival</div><div class="dm-biz"><span class="dm-av lg" style="background:#6d3fd1">D</span><h5>The Daily Grind Coffee Co.</h5><p>Coffee &amp; tea · Booth B12</p>
+        biz = """<div class="dm-ptop">Main Street Community Festival</div>""" + img("coffee", 190, 96, "Coffee drinks from The Daily Grind Coffee Co.", "dm-cover") + """<div class="dm-biz"><h5>The Daily Grind Coffee Co.</h5><p>Coffee &amp; tea · Booth B12</p>
 <p class="dm-about">Small-batch coffee roasted on Main Street. Try the festival cold brew.</p>
 <div class="dm-actions"><span class="dm-b">Save</span><span class="dm-b ghost">Find on map</span></div>
 <div class="dm-stampbox"><span class="dm-concept">Concept</span> Passport stamp here: +20 points</div></div>"""
