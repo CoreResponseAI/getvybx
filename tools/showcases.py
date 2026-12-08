@@ -32,35 +32,35 @@ def live_demo(pid="lv", phones=True):
     tabs = [("welcome", "Welcome", False), ("schedule", "Schedule", False), ("vendors", "Vendors", False),
             ("food", "Food", False), ("attractions", "Attractions", True), ("map", "Map", False), ("passport", "Passport", True)]
     welcome = """
-<div class="dm-hero"><p class="dm-kicker">Sat, May 16 · Riverside Park</p><h4>Welcome to Riverside Spring Festival</h4><p>Music, makers and local food along the river. Free and open to all.</p></div>
+<div class="dm-hero"><p class="dm-kicker">Sat, May 16 · Main Street &amp; Town Green</p><h4>Welcome to Main Street Community Festival</h4><p>Music, makers and local food on Main Street. Free and open to all.</p></div>
 <div class="dm-row3">
-<div class="dm-card dm-now"><p class="dm-k">Happening now</p><b>River Stage · Blue Ridge Trio</b><span>Until 1:30 PM</span></div>
+<div class="dm-card dm-now"><p class="dm-k">Happening now</p><b>Town Green Stage · Blue Ridge Trio</b><span>Until 1:30 PM</span></div>
 <div class="dm-card"><p class="dm-k">Update from organizers</p><b>Kids' craft tent moved to Zone C</b><span>12 min ago</span></div>
 <div class="dm-card"><p class="dm-k">You're checked in</p><b>Party of 4 · Welcome, Maya!</b><span>Thanks for coming</span></div>
 </div>
 <div class="dm-row4"><div class="dm-tile">Schedule</div><div class="dm-tile">Vendors</div><div class="dm-tile">Food</div><div class="dm-tile">Map</div></div>"""
-    sched_rows = [("11:00 AM", "Opening welcome", "River Stage", "Main"), ("11:30 AM", "Pottery demo", "Makers Tent", "Hands-on"),
-                  ("12:30 PM", "Blue Ridge Trio", "River Stage", "Music"), ("1:00 PM", "Kids' craft hour", "Zone C", "Family"),
-                  ("2:00 PM", "Chef cook-off", "Food Court", "Food"), ("4:00 PM", "Lantern walk", "River Walk", "Evening")]
+    sched_rows = [("11:00 AM", "Opening welcome", "Town Green Stage", "Main"), ("11:30 AM", "Pottery demo", "Makers Tent", "Hands-on"),
+                  ("12:30 PM", "Blue Ridge Trio", "Town Green Stage", "Music"), ("1:00 PM", "Kids' craft hour", "Zone C", "Family"),
+                  ("2:00 PM", "Chef cook-off", "Food Court", "Food"), ("4:00 PM", "Lantern walk", "Main Street", "Evening")]
     schedule = '<div class="dm-chips"><span class="on">All</span><span>Music</span><span>Family</span><span>Food</span></div><ul class="dm-list">' + "".join(
         f'<li><time>{t}</time><div><b>{n}</b><span>{p}</span></div><em>{c}</em></li>' for t, n, p, c in sched_rows) + "</ul>"
-    vend = [("Okafor Coffee Roasters", "Coffee & tea", "B12", "#6d3fd1"), ("Martínez Woodworks", "Handmade goods", "A04", "#2f6aa0"),
+    vend = [("The Daily Grind Coffee Co.", "Coffee & tea", "B12", "#6d3fd1"), ("Martínez Woodworks", "Handmade goods", "A04", "#2f6aa0"),
             ("Main St. Books", "Books", "A09", "#147a4a"), ("Riverside Arts", "Nonprofit", "C02", "#d9468f"),
             ("Green Acre Farm", "Local produce", "D07", "#b45309"), ("Little Loom Studio", "Textiles", "A15", "#7c3aed")]
     vendors = '<div class="dm-search">Search vendors, booths or categories</div><div class="dm-grid">' + "".join(
         f'<div class="dm-vendor"><span class="dm-av" style="background:{c}">{n[0]}</span><div><b>{n}</b><span>{k} · Booth {b}</span></div><button type="button" class="dm-save" aria-label="Save {n}">Save</button></div>'
         for n, k, b, c in vend) + "</div>"
-    foods = [("Pho Riverside", "Vietnamese · Booth F03", "Vegetarian options"), ("Smoke & Oak BBQ", "Barbecue · Booth F05", "Gluten-free sides"),
+    foods = [("Pho Main Street", "Vietnamese · Booth F03", "Vegetarian options"), ("Smoke & Oak BBQ", "Barbecue · Booth F05", "Gluten-free sides"),
              ("Sweet Spoon Creamery", "Ice cream · Booth F08", "Dairy-free sorbet"), ("Taco Norte", "Mexican · Booth F11", "Vegan tacos")]
     food = '<div class="dm-chips"><span class="on">All food</span><span>Vegetarian</span><span>Dessert</span></div><ul class="dm-list dm-food">' + "".join(
         f'<li><div><b>{n}</b><span>{d}</span></div><em>{t}</em></li>' for n, d, t in foods) + "</ul>"
-    attr = [("Historic Mill & Museum", "Landmark · 6 min walk", "Open until 5 PM"), ("River Walk Art Trail", "Outdoor art · 3 min walk", "12 murals"),
+    attr = [("Historic Mill & Museum", "Landmark · 6 min walk", "Open until 5 PM"), ("Main Street Art Trail", "Outdoor art · 3 min walk", "12 murals"),
             ("Old Town Square", "Shops & cafés · 9 min walk", "Festival discounts"), ("Heron Point Overlook", "Scenic view · 12 min walk", "Best at sunset")]
     attractions = '<ul class="dm-list">' + "".join(f'<li><div><b>{n}</b><span>{d}</span></div><em>{t}</em></li>' for n, d, t in attr) + "</ul>"
-    mapsvg = """<svg class="dm-map" viewBox="0 0 520 260" role="img" aria-label="Sample festival map with stage, vendor rows, food court and family zone">
+    mapsvg = """<svg class="dm-map" viewBox="0 0 520 260" role="img" aria-label="Sample Main Street Community Festival map with stage, vendor rows, food court and family zone">
 <rect x="0" y="0" width="520" height="260" rx="14" fill="#eef1f5"/>
 <path d="M0 214 C120 190 220 240 330 212 S470 190 520 205 V260 H0Z" fill="#cfe3f5"/>
-<rect x="24" y="24" width="120" height="70" rx="10" fill="#e9ddff"/><text x="84" y="64" text-anchor="middle">River Stage</text>
+<rect x="24" y="24" width="120" height="70" rx="10" fill="#e9ddff"/><text x="84" y="64" text-anchor="middle">Town Green Stage</text>
 <rect x="170" y="24" width="150" height="34" rx="8" fill="#fde7f3"/><text x="245" y="46" text-anchor="middle">Vendors · Row A</text>
 <rect x="170" y="70" width="150" height="34" rx="8" fill="#fde7f3"/><text x="245" y="92" text-anchor="middle">Vendors · Row B</text>
 <rect x="346" y="24" width="150" height="80" rx="10" fill="#fff1d6"/><text x="421" y="68" text-anchor="middle">Food Court</text>
@@ -73,12 +73,12 @@ def live_demo(pid="lv", phones=True):
     panels = (_panel(pid, "welcome", welcome, True) + _panel(pid, "schedule", schedule) + _panel(pid, "vendors", vendors) +
               _panel(pid, "food", food) + _panel(pid, "attractions", attractions, concept_note="Destination guides to restaurants, attractions and landmarks are planned.") +
               _panel(pid, "map", mapsvg) + _panel(pid, "passport", passport, concept_note="Digital passports with points and rewards are planned."))
-    inner = '<div class="dm-app dm-live"><div class="dm-ebar"><span class="dm-elogo">RSF</span><b>Riverside Spring Festival</b><span class="dm-pill">Live today</span></div>' + _tabs(pid, tabs) + f'<div class="dm-panels">{panels}</div></div>'
-    desk = _frame("riversidefestival · {{PLAIN_VYBX}} Live", inner)
+    inner = '<div class="dm-app dm-live"><div class="dm-ebar"><span class="dm-elogo">MSF</span><b>Main Street Community Festival</b><span class="dm-pill">Live today</span></div>' + _tabs(pid, tabs) + f'<div class="dm-panels">{panels}</div></div>'
+    desk = _frame("mainstreetfestival · {{PLAIN_VYBX}} Live", inner)
     ph = ""
     if phones:
-        biz = """<div class="dm-ptop">Riverside Spring Festival</div><div class="dm-biz"><span class="dm-av lg" style="background:#6d3fd1">O</span><h5>Okafor Coffee Roasters</h5><p>Coffee &amp; tea · Booth B12</p>
-<p class="dm-about">Small-batch coffee roasted in Old Town. Try the festival cold brew.</p>
+        biz = """<div class="dm-ptop">Main Street Community Festival</div><div class="dm-biz"><span class="dm-av lg" style="background:#6d3fd1">D</span><h5>The Daily Grind Coffee Co.</h5><p>Coffee &amp; tea · Booth B12</p>
+<p class="dm-about">Small-batch coffee roasted on Main Street. Try the festival cold brew.</p>
 <div class="dm-actions"><span class="dm-b">Save</span><span class="dm-b ghost">Find on map</span></div>
 <div class="dm-stampbox"><span class="dm-concept">Concept</span> Passport stamp here: +20 points</div></div>"""
         vp = """<div class="dm-ptop">My Passport <span class="dm-concept">Concept</span></div><div class="dm-pass sm"><div class="dm-pts"><b>120</b><span>points</span><div class="dm-meter"><i style="width:60%"></i></div><p>Next reward at 200</p></div>
@@ -90,7 +90,7 @@ def live_demo(pid="lv", phones=True):
 # ---------------------------------------------------------------- VYBX Engage
 def engage_demo(pid="en"):
     tabs = [("directory", "Member directory", False), ("profile", "Member profile", False), ("referrals", "Referrals", False), ("messages", "Messages", True)]
-    members = [("Daniel Okafor", "Okafor Coffee Roasters", "Food & beverage", "#6d3fd1"), ("Priya Shah", "Riverside Arts", "Nonprofit", "#d9468f"),
+    members = [("Daniel Okafor", "The Daily Grind Coffee Co.", "Food & beverage", "#6d3fd1"), ("Priya Shah", "Riverside Arts", "Nonprofit", "#d9468f"),
                ("Luis Martínez", "Martínez Woodworks", "Manufacturing", "#2f6aa0"), ("Grace Thompson", "Main St. Books", "Retail", "#147a4a"),
                ("Kevin Nguyen", "Nguyen CPA Group", "Finance", "#b45309"), ("Aisha Bello", "Bello Realty", "Real estate", "#7c3aed")]
     directory = '<div class="dm-search">Search members by name, business or industry</div><div class="dm-chips"><span class="on">All industries</span><span>Food &amp; beverage</span><span>Finance</span><span>Nonprofit</span></div><div class="dm-grid">' + "".join(

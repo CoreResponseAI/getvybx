@@ -15,7 +15,7 @@ from showcases import live_demo, engage_demo, connect_demo, DEMO_JS
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(HERE)
 COMPACT = "/assets/brand/compact/vybx-main-compact.png"
-SIGNIN = "https://vibe-events.vercel.app/sign-in"
+SIGNIN = "https://live.getvybx.com/sign-in"
 CTA = "Schedule a Discovery Call"
 SWOOSH = '<svg viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12 C 28 3, 66 1, 97 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'
 
@@ -269,9 +269,9 @@ home = f"""
 <p class="eyebrow">Our solutions</p>
 <h2>Three solutions. One managed platform.</h2>
 <div class="sol3-grid">
-<a class="sol-card c-live" href="/live/"><h3 class="sname">Live</h3><p class="t">Events &amp; Destination Experiences</p><p class="d">For festivals, conferences, community events, towns, cities and tourism organizations. Help visitors discover events, local businesses, food and attractions.</p><span class="text-link">Explore Live →</span></a>
-<a class="sol-card c-engage" href="/engage/"><h3 class="sname">Engage</h3><p class="t">Membership &amp; Networking Engagement</p><p class="d">For chambers of commerce, business associations and professional groups. Help members find each other, share opportunities and stay engaged.</p><span class="text-link">Explore Engage →</span></a>
-<a class="sol-card c-connect" href="/connect/"><h3 class="sname">Connect</h3><p class="t">Community Resources &amp; Support</p><p class="d">For nonprofits, local governments and coalitions. Help individuals and families find housing, food, clothing and other essential services.</p><span class="text-link">Explore Connect →</span></a>
+<a class="sol-card c-live" href="/live/"><h3 class="sname">Live</h3><p class="t">Events &amp; Destination Experiences</p><p class="d">For festivals, community events, towns, cities and tourism organizations. Help visitors discover events, local businesses, restaurants, landmarks and attractions.</p><span class="text-link">Explore Live →</span></a>
+<a class="sol-card c-engage" href="/engage/"><h3 class="sname">Engage</h3><p class="t">Membership &amp; Networking Engagement</p><p class="d">For chambers of commerce, business associations and professional groups. Help members find each other, build relationships, share opportunities and stay engaged.</p><span class="text-link">Explore Engage →</span></a>
+<a class="sol-card c-connect" href="/connect/"><h3 class="sname">Connect</h3><p class="t">Community Resources &amp; Support</p><p class="d">For nonprofits, local governments and coalitions. Help individuals and families find housing, food and clothing assistance, domestic violence support and other essential services.</p><span class="text-link">Explore Connect →</span></a>
 </div>
 <div class="insights-bar" id="insights"><h3 class="sname sname-sm">Insights</h3><span class="d">Shared reporting and analytics across all three solutions: see participation, engagement and impact in one place. Not a separate product, it's built in.</span></div>
 </div>
@@ -493,7 +493,7 @@ f.addEventListener('submit',function(e){
 solution(
     "/live/", "VYBX Live — Events & Destination Experiences", live(), "Events &amp; Destination Experiences",
     "Help every visitor find what makes your event, and your community, worth exploring.",
-    "One branded experience on every visitor's phone: what's on, who's here, where to eat and how to get around. No app to download. We set it up, launch it with you and keep it running.",
+    "One branded experience on every visitor's phone for your festival, town or destination: what's on, which local businesses to visit, where to eat, what to see and how to get around. No app to download. We set it up, launch it with you and keep it running.",
     ["Festivals &amp; community events", "Conferences &amp; expos", "Towns &amp; cities", "Tourism &amp; destination organizations"],
     [("Visitors miss what's there", "Schedules, vendors and attractions are scattered across flyers, social posts and signs."),
      ("Check-in slows everyone down", "Lines at the gate, paper lists and no clear count of who came."),
@@ -509,7 +509,7 @@ solution(
     [("Discover", "We learn about your event or destination, your audiences, vendors and goals."),
      ("Configure", "We brand your experience and load your schedule, vendors, map and content."),
      ("Launch", "We test it with your team and prepare QR codes and signs for event day."),
-     ("Manage", "We support you before, during and after, then review the results with you.")],
+     ("Manage", "We handle the technology before, during and after, and review the results with you.")],
     [("Do visitors need to download an app?", "No. VYBX Live runs in the web browser on any phone."),
      ("Can walk-ins check in?", "Yes. Registered guests check in by QR, groups can check in together, and walk-ins can register on the spot."),
      ("Can it cover more than one event?", "Yes. Events run on the same platform, so returning visitors and partners carry over from one to the next."),
@@ -543,7 +543,7 @@ solution(
 solution(
     "/connect/", "VYBX Connect — Community Resources & Support", mark("Connect"), "Community Resources &amp; Support",
     "Make help easy to find, quickly and privately.",
-    "A searchable guide that helps individuals and families find housing, food, clothing and other essential services, with no account and privacy built in. We build it with your partners and keep it up to date.",
+    "A searchable guide that helps individuals and families find housing, food and clothing assistance, domestic violence support and other essential services, with no account and privacy built in. We build it with your partners and keep it up to date.",
     ["Nonprofits", "Local governments", "Community coalitions", "Community service organizations"],
     [("Help is hard to find", "Resource lists are scattered, outdated or buried in PDFs."),
      ("People hesitate to ask", "Sign-ups and personal questions keep people from looking for help."),
