@@ -28,24 +28,19 @@ def _legend(text):
     return f'<p class="dm-legend"><span class="dm-sample">Sample experience</span> {text}</p>'
 
 # ---------------------------------------------------------------- VYBX Live
-# Photos: Unsplash License (free commercial use, no attribution required), served from the Unsplash CDN.
+# Photos: Unsplash License (free commercial use, no attribution required), hosted locally in assets/showcase/photos/.
 # Sources are listed in tools/IMAGE-SOURCES.md. No Festival of Good photography or branding is used.
-U = {
-    "hero": "photo-1786627234198-c9324e4f67b4", "facepaint": "photo-1764662367028-9d70a9942d95", "facepaint2": "photo-1514793302631-293f95fcd7e7",
-    "coffee": "photo-1495474472287-4d71bcdd2085", "wood": "photo-1766933330352-81ff095ad04a", "books": "photo-1774070231417-4bf4d2025878",
-    "farm": "photo-1687199129802-3e4cc27baac0", "textiles": "photo-1780767571176-6e173e76593d",
-    "pho": "photo-1582878826629-29b7ad1cdc43", "bbq": "photo-1626323107927-008ae2828ab6", "icecream": "photo-1718810125230-e8e2271354f5",
-    "tacos": "photo-1768716575089-7ba787da9afb", "mill": "photo-1696586319891-e6545ba39c2c", "mural": "photo-1769265114376-50b2a7528258",
-    "square": "photo-1696699651613-b81a429a0fec", "overlook": "photo-1664762822796-d96e69c7d506",
-}
+# Local copies (assets/showcase/photos/), sized for their slots. Keys -> file names.
+PHOTO = "/assets/showcase/photos/"
+SIZES = {"hero": (1100, 440), "balloons": (240, 176), "tacos": (240, 176), "coffee": (360, 180), "wood": (360, 180),
+         "books": (360, 180), "palette": (360, 180), "farm": (360, 180), "textiles": (360, 180), "pho": (128, 100),
+         "bbq": (128, 100), "icecream": (128, 100), "mill": (360, 195), "mural": (360, 195), "square": (360, 195), "overlook": (360, 195)}
 
 def img(key, w, h, alt="", cls="", eager=False):
-    base = f"https://images.unsplash.com/{U[key]}?fit=crop&auto=format&q=60"
-    src = f"{base}&w={w}&h={h}"
-    srcset = f"{src} 1x, {base}&w={w*2}&h={h*2}&q=45 2x"
+    fw, fh = SIZES[key]
     load = 'loading="eager" fetchpriority="high"' if eager else 'loading="lazy"'
     a = f'alt="{alt}"' if alt else 'alt="" aria-hidden="true"'
-    return f'<img class="{cls}" src="{src}" srcset="{srcset}" width="{w}" height="{h}" {a} {load} decoding="async">'
+    return f'<img class="{cls}" src="{PHOTO}{key}.webp" width="{fw}" height="{fh}" {a} {load} decoding="async">'
 
 def live_demo(pid="lv", phones=True):
     tabs = [("welcome", "Welcome", False), ("schedule", "Schedule", False), ("vendors", "Vendors", False),
@@ -59,22 +54,22 @@ def live_demo(pid="lv", phones=True):
 <h4>Main Street<br>Community Festival</h4>
 <p class="dm-ph-meta">Sat, May 16 · 11 AM–6 PM<br>Main Street &amp; Town Green</p>
 </div>
-<div class="dm-ph-insets">{img("facepaint", 150, 110, "Child with butterfly face paint", "dm-inset", eager=True)}{img("tacos", 150, 110, "Tacos from a festival food vendor", "dm-inset", eager=True)}</div>
+<div class="dm-ph-insets">{img("balloons", 150, 110, "Bunch of colorful festival balloons", "dm-inset", eager=True)}{img("tacos", 150, 110, "Tacos from a festival food vendor", "dm-inset", eager=True)}</div>
 <div class="dm-ph-bunting" aria-hidden="true"></div>
 </div>
 <div class="dm-row3">
 <div class="dm-card dm-now"><p class="dm-k">Happening now</p><b>Town Green Stage · Blue Ridge Trio</b><span>Until 1:30 PM</span></div>
-<div class="dm-card"><p class="dm-k">Update from organizers</p><b>Kids' face painting moved to Zone C</b><span>12 min ago</span></div>
+<div class="dm-card"><p class="dm-k">Update from organizers</p><b>Kids' craft tent moved to Zone C</b><span>12 min ago</span></div>
 <div class="dm-card"><p class="dm-k">You're checked in</p><b>Party of 4 · Welcome, Maya!</b><span>Thanks for coming</span></div>
 </div>
 <div class="dm-row4"><button type="button" class="dm-tile" data-goto="schedule">Schedule</button><button type="button" class="dm-tile" data-goto="vendors">Vendors</button><button type="button" class="dm-tile" data-goto="food">Food</button><button type="button" class="dm-tile" data-goto="map">Map</button></div>"""
     sched_rows = [("11:00 AM", "Opening welcome", "Town Green Stage", "Main stage", "main"), ("11:30 AM", "Pottery demo", "Makers Tent", "Hands-on", "hands"),
-                  ("12:30 PM", "Blue Ridge Trio", "Town Green Stage", "Live music", "music"), ("1:00 PM", "Kids' face painting & crafts", "Zone C", "Family", "family"),
+                  ("12:30 PM", "Blue Ridge Trio", "Town Green Stage", "Live music", "music"), ("1:00 PM", "Kids' painting & crafts", "Zone C", "Family", "family"),
                   ("2:00 PM", "Chef cook-off", "Food Court", "Food", "food"), ("6:00 PM", "Lantern walk", "Main Street", "Evening", "evening")]
     schedule = '<div class="dm-chips"><span class="on">All</span><span>Live music</span><span>Family</span><span>Food</span></div><ul class="dm-list dm-sched">' + "".join(
         f'<li class="k-{k}{" is-now" if n == "Blue Ridge Trio" else ""}"><time>{t}</time><div><b>{n}</b><span>{p}</span></div><em>{"Now" if n == "Blue Ridge Trio" else c}</em></li>' for t, n, p, c, k in sched_rows) + "</ul>"
     vend = [("The Daily Grind Coffee Co.", "Coffee & tea", "B12", "coffee"), ("Martínez Woodworks", "Handmade goods", "A04", "wood"),
-            ("Main St. Books", "Books", "A09", "books"), ("Riverside Arts", "Kids' face painting", "C02", "facepaint2"),
+            ("Main St. Books", "Books", "A09", "books"), ("Riverside Arts", "Kids' painting &amp; crafts", "C02", "palette"),
             ("Green Acre Farm", "Local produce", "D07", "farm"), ("Little Loom Studio", "Arts &amp; crafts", "A15", "textiles")]
     vendors = '<div class="dm-search">Search vendors, booths or categories</div><div class="dm-vgrid">' + "".join(
         f'<div class="dm-vcard">{img(k2, 240, 120)}<div class="dm-vbody"><div><b>{n}</b><span>{k} · Booth {b}</span></div><button type="button" class="dm-save" aria-label="Save {n}">Save</button></div></div>'
