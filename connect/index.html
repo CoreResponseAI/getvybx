@@ -19,10 +19,14 @@
 <meta name="twitter:description" content="A searchable guide that helps individuals and families find housing, food and clothing assistance, domestic violence support and other essential services, with ">
 <meta name="twitter:image" content="https://www.getvybx.com/og-image.png">
 <meta name="theme-color" content="#0A0814">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,600&family=Kaushan+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=76e4241f">
+<link rel="stylesheet" href="/assets/site.css?v=2c3893fe">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -122,6 +126,7 @@
 var tabs=[].slice.call(d.querySelectorAll('[role=tab]'));
 function sel(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;var p=d.querySelector('#'+x.getAttribute('aria-controls'));if(p)p.hidden=!on;});}
 tabs.forEach(function(t,i){t.addEventListener('click',function(){sel(t);});t.addEventListener('keydown',function(e){var n=null;if(e.key==='ArrowRight')n=tabs[(i+1)%tabs.length];if(e.key==='ArrowLeft')n=tabs[(i-1+tabs.length)%tabs.length];if(n){e.preventDefault();sel(n);n.focus();}});});
+d.querySelectorAll('[data-goto]').forEach(function(b){b.addEventListener('click',function(){var t=d.querySelector('[role=tab][data-tab="'+b.getAttribute('data-goto')+'"]');if(t){sel(t);t.focus();}});});
 d.querySelectorAll('.dm-save').forEach(function(b){b.addEventListener('click',function(){var s=b.classList.toggle('on');b.textContent=s?'Saved':'Save';});});
 });})();</script>
 

@@ -66,7 +66,8 @@ def live_demo(pid="lv", phones=True):
 <div class="dm-card dm-now"><p class="dm-k">Happening now</p><b>Town Green Stage · Blue Ridge Trio</b><span>Until 1:30 PM</span></div>
 <div class="dm-card"><p class="dm-k">Update from organizers</p><b>Kids' face painting moved to Zone C</b><span>12 min ago</span></div>
 <div class="dm-card"><p class="dm-k">You're checked in</p><b>Party of 4 · Welcome, Maya!</b><span>Thanks for coming</span></div>
-</div>"""
+</div>
+<div class="dm-row4"><button type="button" class="dm-tile" data-goto="schedule">Schedule</button><button type="button" class="dm-tile" data-goto="vendors">Vendors</button><button type="button" class="dm-tile" data-goto="food">Food</button><button type="button" class="dm-tile" data-goto="map">Map</button></div>"""
     sched_rows = [("11:00 AM", "Opening welcome", "Town Green Stage", "Main stage", "main"), ("11:30 AM", "Pottery demo", "Makers Tent", "Hands-on", "hands"),
                   ("12:30 PM", "Blue Ridge Trio", "Town Green Stage", "Live music", "music"), ("1:00 PM", "Kids' face painting & crafts", "Zone C", "Family", "family"),
                   ("2:00 PM", "Chef cook-off", "Food Court", "Food", "food"), ("6:00 PM", "Lantern walk", "Main Street", "Evening", "evening")]
@@ -102,7 +103,7 @@ def live_demo(pid="lv", phones=True):
     panels = (_panel(pid, "welcome", welcome, True) + _panel(pid, "schedule", schedule) + _panel(pid, "vendors", vendors) +
               _panel(pid, "food", food) + _panel(pid, "attractions", attractions, concept_note="Destination guides to restaurants, attractions and landmarks are planned.") +
               _panel(pid, "map", mapsvg) + _panel(pid, "passport", passport, concept_note="Digital passports with points and rewards are planned."))
-    inner = '<div class="dm-app dm-live"><div class="dm-ebar"><span class="dm-elogo">MSF</span><b>Main Street Community Festival</b><span class="dm-pill">Live today</span></div>' + _tabs(pid, tabs) + f'<div class="dm-panels">{panels}</div></div>'
+    inner = '<div class="dm-app dm-live"><div class="dm-ebar"><span class="dm-elogo">MSF</span><b>Main Street Community Festival</b><span class="dm-pill dm-pill-sample">Sample Festival</span></div>' + _tabs(pid, tabs) + f'<div class="dm-panels">{panels}</div></div>'
     desk = _frame("mainstreetfestival · {{PLAIN_VYBX}} Live", inner)
     ph = ""
     if phones:
@@ -166,5 +167,6 @@ DEMO_JS = """<script>(function(){document.querySelectorAll('[data-demo]').forEac
 var tabs=[].slice.call(d.querySelectorAll('[role=tab]'));
 function sel(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;var p=d.querySelector('#'+x.getAttribute('aria-controls'));if(p)p.hidden=!on;});}
 tabs.forEach(function(t,i){t.addEventListener('click',function(){sel(t);});t.addEventListener('keydown',function(e){var n=null;if(e.key==='ArrowRight')n=tabs[(i+1)%tabs.length];if(e.key==='ArrowLeft')n=tabs[(i-1+tabs.length)%tabs.length];if(n){e.preventDefault();sel(n);n.focus();}});});
+d.querySelectorAll('[data-goto]').forEach(function(b){b.addEventListener('click',function(){var t=d.querySelector('[role=tab][data-tab="'+b.getAttribute('data-goto')+'"]');if(t){sel(t);t.focus();}});});
 d.querySelectorAll('.dm-save').forEach(function(b){b.addEventListener('click',function(){var s=b.classList.toggle('on');b.textContent=s?'Saved':'Save';});});
 });})();</script>"""

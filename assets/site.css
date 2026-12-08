@@ -696,3 +696,7 @@ img.vx.vx-white { opacity: .92; }
   .dm-vcard .dm-vbody { flex-direction: column; align-items: flex-start; gap: 6px; }
   .dm-vcard .dm-save { margin-left: 0; }
 }
+.dm-pill.dm-pill-sample { background: #fef3c7; color: #92400e; }
+button.dm-tile { font: inherit; font-weight: 700; font-size: 13px; cursor: pointer; width: 100%; }
+button.dm-tile:hover { border-color: #d6c8fb; background: #faf7ff; }
+button.dm-tile:focus-visible { outline: 2px solid #6d3fd1; outline-offset: 2px; }
