@@ -77,12 +77,17 @@ module.exports = async (req, res) => {
 
   const b = await readBody(req);
 
-  // Spam traps: hidden field must be empty; form must be filled at human speed
-  const silentlyAccept = () => reply(req, res, 200, { ok: true });
-  if (clean(b.company_website, 200)) return silentlyAccept();
-  const started = Number(b.t);
-  const age = Date.now() - started;
-  if (!started || age < MIN_FILL_MS || age > MAX_AGE_MS) return silentlyAccept();
+  // Spam checks. These never pretend to succeed: only a confirmed Resend send returns ok:true.
+  // elapsed = time on page measured by the visitor's own browser, so clock differences don't matter.
+  if (clean(b.vx_hp, 200)) {
+    console.warn("lead: rejected (hidden field filled)");
+    return reply(req, res, 400, { ok: false, error: `We couldn't verify this submission. Please try again or email ${PUBLIC_EMAIL}.` });
+  }
+  const elapsed = Number(b.elapsed);
+  if (!Number.isFinite(elapsed) || elapsed < MIN_FILL_MS || elapsed > MAX_AGE_MS) {
+    console.warn("lead: rejected (timing)", { elapsed: Number.isFinite(elapsed) ? Math.round(elapsed) : null });
+    return reply(req, res, 400, { ok: false, error: `Please review your details and submit again, or email ${PUBLIC_EMAIL}.` });
+  }
 
   if (!(await verifyTurnstile(clean(b["cf-turnstile-response"], 4096), ip))) {
     return reply(req, res, 400, { ok: false, error: "Please confirm you're not a robot and try again." });
@@ -125,7 +130,7 @@ module.exports = async (req, res) => {
   }
   if (Object.keys(errors).length) return reply(req, res, 422, { ok: false, error: "Please fix the highlighted fields.", errors });
 
-  const key = process.env.RESEND_API_KEY;
+  const key = String(process.env.RESEND_API_KEY || "").trim();
   if (!key) {
     console.error("lead: RESEND_API_KEY is not set");
     return reply(req, res, 503, { ok: false, error: `We couldn't send your request right now. Please email ${PUBLIC_EMAIL}.` });
@@ -145,7 +150,7 @@ module.exports = async (req, res) => {
   try {
     const r = await fetch("https://api.resend.com/emails", {
       method: "POST",
-      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json", "Idempotency-Key": `lead-${lead.email}-${started}` },
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json", "Idempotency-Key": `lead-${oneLine(b.sid, 64).replace(/[^a-z0-9]/gi, "") || Date.now()}` },
       body: JSON.stringify({
         from: process.env.LEAD_FROM || "VYBX Website <notifications@getvybx.com>",
         to: [process.env.LEAD_TO || "abdul@getvybx.com"],
@@ -155,15 +160,18 @@ module.exports = async (req, res) => {
         tags: [{ name: "source", value: kind === "event" ? "website_start_event" : "website_discovery_call" }],
       }),
     });
-    if (!r.ok) {
-      console.error("lead: Resend error", r.status, (await r.text()).slice(0, 300));
+    const body = await r.text();
+    let id = "";
+    try { id = JSON.parse(body).id || ""; } catch {}
+    if (!r.ok || !id) {
+      console.error("lead: Resend did not accept the email", r.status, body.slice(0, 300));
       return reply(req, res, 502, { ok: false, error: `We couldn't send your request right now. Please email ${PUBLIC_EMAIL}.` });
     }
+    console.log("lead: sent", { kind, resendId: id });
+    return reply(req, res, 200, { ok: true });
   } catch (e) {
     console.error("lead: Resend request failed", e && e.message);
     return reply(req, res, 502, { ok: false, error: `We couldn't send your request right now. Please email ${PUBLIC_EMAIL}.` });
   }
 
-  console.log("lead: sent", { kind, org: lead.organization });
-  return reply(req, res, 200, { ok: true });
 };

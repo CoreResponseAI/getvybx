@@ -152,8 +152,8 @@
 </div>
 <form class="lead-form" action="/api/lead" method="POST" novalidate>
 <input type="hidden" name="kind" value="event">
-<input type="hidden" name="t" value="">
-<div class="hp" aria-hidden="true"><label>Company website<input type="text" name="company_website" tabindex="-1" autocomplete="off"></label></div>
+<input type="hidden" name="elapsed" value=""><input type="hidden" name="sid" value="">
+<div class="hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="vx_hp" value="" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore data-form-type="other"></label></div>
 <p class="form-h">Your contact information</p>
 <div class="f2"><label><span class="lt">Name</span><input name="name" required maxlength="120" autocomplete="name"></label><label><span class="lt">Organization</span><input name="organization" required maxlength="160" autocomplete="organization"></label></div>
 <div class="f2"><label><span class="lt">Email</span><input type="email" name="email" required maxlength="200" autocomplete="email"></label><label><span class="lt">Phone <span class="opt">(optional)</span></span><input type="tel" name="phone" maxlength="40" autocomplete="tel"></label></div>
@@ -169,7 +169,7 @@
 </form>
 <script>(function(){
 var f=document.querySelector('.lead-form');if(!f)return;
-f.elements.t.value=String(Date.now());
+var t0=Date.now();f.elements.sid.value=Math.random().toString(36).slice(2)+t0.toString(36);
 var sol=(location.search.match(/[?&]solution=(live|engage|connect)/)||[])[1];if(sol&&f.elements.solution)f.elements.solution.value=sol;
 var st=f.querySelector('.form-status'),btn=f.querySelector('button[type=submit]'),label=btn.textContent;
 if(/[?&]form=error/.test(location.search)){st.textContent="Something went wrong. Please try again or email abdul@getvybx.com.";st.className='form-status err';}
@@ -180,7 +180,7 @@ f.addEventListener('submit',function(e){
   var bad=false;['name','organization','email','event_name','event_date','attendance'].forEach(function(n){var el=f.elements[n];if(el&&!el.value.trim()){showErr(n,'Required');bad=true;}});
   if(f.elements.email.value&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.elements.email.value)){showErr('email','Please enter a valid email address.');bad=true;}
   if(bad){st.textContent='Please fill in the highlighted fields.';st.className='form-status err';return;}
-  btn.disabled=true;btn.textContent='Sending…';st.textContent='';st.className='form-status';
+  f.elements.elapsed.value=String(Date.now()-t0);btn.disabled=true;btn.textContent='Sending…';st.textContent='';st.className='form-status';
   fetch(f.action,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
   .then(function(r){return r.json().catch(function(){return {ok:false};});})
   .then(function(j){
