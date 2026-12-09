@@ -531,7 +531,7 @@ solution(
      ("Value is hard to see", "Members renew when they can see what membership did for them."),
      ("Engagement fades between events", "Relationships start at an event and stall the week after."),
      ("Leaders lack a clear picture", "It's hard to see who attends and who needs a follow-up.")],
-    engage_demo("en"),
+    engage_demo("en") + '<div class="proof-strip"><p class="proof-h">Built for real networking communities.</p><p>VYBX Engage currently supports five active networking groups across three Northern Virginia organizations.</p></div>',
     "Follow a member through a networking breakfast: check in, see who's here, search the directory and open a profile to see who they want to meet.",
     ["Meeting and guest check-in", "Who's here", "Member directories and profiles", "Industry seats", "Referral preferences and desired introductions", "Announcements and events", "Staff dashboards and attendance reporting"],
     None,

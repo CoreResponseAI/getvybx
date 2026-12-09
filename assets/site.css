@@ -823,3 +823,17 @@ button.dm-tile:focus-visible { outline: 2px solid #6d3fd1; outline-offset: 2px; 
   .dm-stage-eng .dm-ebar { padding-right: 150px; }
   .dm-stage-eng .dm-panels { padding-right: 150px; }
 }
+/* Engage: larger showcase on wide screens (visual ~15%), credibility strip */
+@media (min-width: 1280px) {
+  .dm-stage-eng { zoom: 1.08; margin-left: -4.5%; margin-right: -4.5%; width: auto; }
+}
+@media (min-width: 1380px) {
+  .dm-stage-eng { zoom: 1.16; margin-left: -9%; margin-right: -9%; }
+}
+.proof-strip { margin-top: 40px; padding: 22px 0 0; border-top: 1px solid rgba(255,255,255,.12); display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; }
+.proof-strip p { font-size: 15.5px; color: #A9ACBD; margin: 0; }
+.proof-strip .proof-h { font-size: 15.5px; font-weight: 700; color: #fff; }
+@media (min-width: 1081px) {
+  .dm-stage-eng .dm-panels { min-height: 500px; }
+  .dm-stage-eng .dm-tabs { flex-wrap: nowrap; padding-right: 14px; }
+}
