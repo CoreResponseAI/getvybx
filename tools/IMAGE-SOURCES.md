@@ -63,6 +63,6 @@ Local copies in `assets/connect/` (Unsplash License; no recognizable faces). Sel
 | helpline.webp | Safe Harbor Helpline (hand holding phone) | photo-1691256676376-357c3aa66c89 |
 | legal.webp | Legal Aid Partners | photo-1631651693480-97f1132e333d |
 
-## Homepage Live card illustration
+## Homepage Live card
 
-`assets/home/live-card.webp` is an original illustration drawn in code (`tools/art/festival_card.py`, rendered with headless Chrome at 1800x720). No third-party imagery. The Live showcase keeps `assets/showcase/photos/hero.webp`.
+`assets/home/live-card.webp` is an image supplied by Abdul on Dec 9, 2026 (cropped to 1202x600). The Live showcase keeps `assets/showcase/photos/hero.webp`.
