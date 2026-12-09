@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,600&family=Kaushan+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=2c3893fe">
+<link rel="stylesheet" href="/assets/site.css?v=e316ff71">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -128,6 +128,26 @@ function sel(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selec
 tabs.forEach(function(t,i){t.addEventListener('click',function(){sel(t);});t.addEventListener('keydown',function(e){var n=null;if(e.key==='ArrowRight')n=tabs[(i+1)%tabs.length];if(e.key==='ArrowLeft')n=tabs[(i-1+tabs.length)%tabs.length];if(n){e.preventDefault();sel(n);n.focus();}});});
 d.querySelectorAll('[data-goto]').forEach(function(b){b.addEventListener('click',function(){var t=d.querySelector('[role=tab][data-tab="'+b.getAttribute('data-goto')+'"]');if(t){sel(t);t.focus();}});});
 d.querySelectorAll('.dm-save').forEach(function(b){b.addEventListener('click',function(){var s=b.classList.toggle('on');b.textContent=s?'Saved':'Save';});});
+});})();</script><script>(function(){document.querySelectorAll('[data-engage]').forEach(function(d){
+var toast=d.querySelector('.eg-toast'),tt;
+function say(m){if(!toast)return;toast.textContent=m;toast.hidden=false;clearTimeout(tt);tt=setTimeout(function(){toast.hidden=true;},3200);}
+d.addEventListener('click',function(e){var b=e.target.closest('[data-demo-msg]');if(b&&d.contains(b)){e.preventDefault();say(b.getAttribute('data-demo-msg'));}});
+function tpl(id){var t=d.querySelector('template[data-profile="'+id+'"]');return t?t.innerHTML:'';}
+var list=d.querySelector('[data-dir-list]'),det=d.querySelector('[data-dir-detail]'),body=d.querySelector('[data-detail-body]'),phone=d.querySelector('[data-phone-profile]');
+function selectTab(key){var t=d.querySelector('[role=tab][data-tab="'+key+'"]');if(t)t.click();}
+function open(id){if(!id)return;body.innerHTML=tpl(id);list.hidden=true;det.hidden=false;if(phone)phone.innerHTML=tpl(id);selectTab('directory');}
+d.addEventListener('click',function(e){var o=e.target.closest('[data-open]');if(o&&d.contains(o)&&!o.closest('template')){open(o.getAttribute('data-open'));}});
+var back=d.querySelector('[data-back]');if(back)back.addEventListener('click',function(){det.hidden=true;list.hidden=false;});
+var q=d.querySelector('.eg-search'),cat='',chips=d.querySelectorAll('.eg-filters button'),empty=d.querySelector('.eg-empty');
+function filt(){var s=(q.value||'').toLowerCase().trim(),n=0;d.querySelectorAll('.eg-card').forEach(function(c){var ok=(!cat||c.getAttribute('data-cat')===cat)&&(!s||c.getAttribute('data-search').indexOf(s)>-1);c.hidden=!ok;if(ok)n++;});empty.hidden=n>0;}
+if(q)q.addEventListener('input',filt);
+chips.forEach(function(c){c.addEventListener('click',function(){chips.forEach(function(x){x.classList.toggle('on',x===c);});cat=c.getAttribute('data-cat');filt();});});
+var form=d.querySelector('[data-ci-form]'),done=d.querySelector('[data-ci-done]'),msg=d.querySelector('[data-ci-msg]'),hl=d.querySelector('[data-here-list]'),cnt=d.querySelector('[data-here-count]'),added=null;
+function checkin(guest){form.hidden=true;done.hidden=false;msg.textContent=guest?"Welcome! You're checked in as a guest.":"You're checked in, Jordan!";
+ if(!added&&hl){added=document.createElement('li');added.className='eg-new';added.innerHTML=guest?'<span class="eg-ini sm g">YG</span><div><b>You (guest)</b><span>Just checked in</span></div><em class="g">Guest</em>':'<span class="eg-ini sm">JL</span><div><b>Jordan Lee</b><span>Lee Law Group · Just checked in</span></div><em>Member</em>';hl.insertBefore(added,hl.firstChild);if(cnt)cnt.textContent=String(Number(cnt.textContent)+1);}}
+var me=d.querySelector('[data-ci-me]'),gu=d.querySelector('[data-ci-guest]'),rs=d.querySelector('[data-ci-reset]');
+if(me)me.addEventListener('click',function(){checkin(false);});if(gu)gu.addEventListener('click',function(){checkin(true);});
+if(rs)rs.addEventListener('click',function(){form.hidden=false;done.hidden=true;if(added){added.remove();added=null;if(cnt)cnt.textContent=String(Number(cnt.textContent)-1);}});
 });})();</script>
 
 </main>

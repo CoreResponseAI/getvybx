@@ -113,26 +113,136 @@ def live_demo(pid="lv", phones=True):
     return f'<div class="dm dm-stage-live" data-demo>{desk}{ph}</div>{legend}'
 
 # ---------------------------------------------------------------- VYBX Engage
+# Mirrors what the production LeadShare apps do for members today: meeting and guest check-in,
+# who's here, member directory and profiles (looking for / sends referrals to / introductions),
+# industry seats, announcements and meetings, plus staff attendance. Messaging is Concept.
+# Photos: Unsplash License, local copies in assets/engage/ (no recognizable faces).
+EPH = "/assets/engage/"
+MEMBERS = [
+    ("ms", "Maria Santos", "Owner", "Riverside Bakehouse", "Food &amp; beverage", "bakery", "Bakery &amp; catering",
+     "Fresh breads, pastries and breakfast catering for offices and events.", "Office managers and event planners who order breakfast regularly",
+     ["Event venues", "Florists", "Wedding planners"], ["Property managers", "HR directors"], "(555) 010-2201", "riversidebakehouse.example"),
+    ("kn", "Kevin Nguyen", "Owner", "Nguyen CPA Group", "Finance", "cpa", "Accounting &amp; tax",
+     "Bookkeeping, payroll and tax planning for small businesses and their owners.", "Business owners with 5–50 employees",
+     ["Commercial lenders", "Attorneys", "Insurance agents"], ["Commercial lenders", "HR consultants"], "(555) 010-2202", "nguyencpa.example"),
+    ("ab", "Aisha Bello", "Broker", "Bello Realty", "Real estate", "realty", "Residential real estate",
+     "Helps families buy and sell homes across Riverside and nearby towns.", "Families relocating to the area and first-time buyers",
+     ["Mortgage lenders", "Home inspectors", "Movers"], ["Relocation managers", "Builders"], "(555) 010-2203", "bellorealty.example"),
+    ("tb", "Tom Becker", "Owner", "Becker Print &amp; Sign", "Marketing &amp; print", "print", "Print &amp; signage",
+     "Business cards, banners, vehicle graphics and event signage.", "Businesses opening a new location or planning an event",
+     ["Graphic designers", "Event planners"], ["Marketing directors", "Restaurant owners"], "(555) 010-2204", "beckerprint.example"),
+    ("lm", "Luis Martínez", "Owner", "Greenway Landscaping", "Home services", "landscape", "Landscaping",
+     "Landscape design, seasonal cleanups and commercial grounds care.", "Property managers and HOA boards",
+     ["Pool services", "Roofers", "Realtors"], ["Property managers", "HOA boards"], "(555) 010-2205", "greenwaylandscaping.example"),
+    ("ps", "Priya Shah", "Founder", "Stillwater Yoga", "Health &amp; wellness", "yoga", "Fitness &amp; wellness",
+     "Yoga classes and on-site workplace wellness sessions.", "Employers looking for team wellness programs",
+     ["Chiropractors", "Nutritionists"], ["HR directors", "Office managers"], "(555) 010-2206", "stillwateryoga.example"),
+    ("gt", "Grace Thompson", "Owner", "Main Street Flower Shop", "Retail", "florist", "Florist",
+     "Flowers for weddings, events, sympathy and corporate accounts.", "Event venues and businesses with weekly arrangements",
+     ["Bakeries", "Photographers", "Event venues"], ["Wedding planners", "Funeral homes"], "(555) 010-2207", "mainstreetflowers.example"),
+    ("sp", "Sam Patel", "Owner", "Patel IT Solutions", "Technology", "tech", "IT support",
+     "Managed IT, cybersecurity and Wi-Fi setup for small offices.", "Offices with 10–40 computers and no IT staff",
+     ["Accountants", "Office furniture dealers"], ["Practice managers", "Office managers"], "(555) 010-2208", "patelit.example"),
+]
+HERE = ["ms", "kn", "ab", "tb", "ps", "sp"]
+CATS = ["Food &amp; beverage", "Finance", "Real estate", "Home services", "Health &amp; wellness", "Technology"]
+
+def _eimg(name, w, h, cls="", alt=""):
+    a = f'alt="{alt}"' if alt else 'alt="" aria-hidden="true"'
+    return f'<img class="{cls}" src="{EPH}{name}.webp" width="{w}" height="{h}" {a} loading="lazy" decoding="async">'
+
+def _initials(n): return "".join(p[0] for p in n.split()[:2])
+
+def _profile_html(m):
+    mid, name, role, biz, cat, photo, seat, does, looking, refs, intro, phone, web = m
+    chips = lambda xs: "".join(f"<span>{x}</span>" for x in xs)
+    return (f'<div class="eg-prof">{_eimg(photo, 320, 180, "eg-cover")}'
+            f'<div class="eg-pbody"><span class="eg-ini">{_initials(name)}</span><h5>{name}</h5><p class="eg-sub">{role} · {biz}</p>'
+            f'<p class="eg-tags"><span class="eg-seat">Industry seat: {seat}</span><span>{cat}</span></p>'
+            f'<p class="eg-does">{does}</p>'
+            f'<div class="eg-field"><b>Looking for</b><p>{looking}</p></div>'
+            f'<div class="eg-field"><b>Sends referrals to</b><p class="eg-chips">{chips(refs)}</p></div>'
+            f'<div class="eg-field"><b>Looking for introductions to</b><p class="eg-chips">{chips(intro)}</p></div>'
+            f'<div class="eg-contact"><button type="button" data-demo-msg="Demo only: this would call {phone} from your phone.">Call</button>'
+            f'<button type="button" data-demo-msg="Demo only: this would open {web} in a new tab.">Website</button>'
+            f'<button type="button" data-demo-msg="Demo only: this would open their LinkedIn profile.">LinkedIn</button></div></div></div>')
+
 def engage_demo(pid="en"):
-    tabs = [("directory", "Member directory", False), ("profile", "Member profile", False), ("referrals", "Referrals", False), ("messages", "Messages", True)]
-    members = [("Daniel Okafor", "The Daily Grind Coffee Co.", "Food & beverage", "#6d3fd1"), ("Priya Shah", "Riverside Arts", "Nonprofit", "#d9468f"),
-               ("Luis Martínez", "Martínez Woodworks", "Manufacturing", "#2f6aa0"), ("Grace Thompson", "Main St. Books", "Retail", "#147a4a"),
-               ("Kevin Nguyen", "Nguyen CPA Group", "Finance", "#b45309"), ("Aisha Bello", "Bello Realty", "Real estate", "#7c3aed")]
-    directory = '<div class="dm-search">Search members by name, business or industry</div><div class="dm-chips"><span class="on">All industries</span><span>Food &amp; beverage</span><span>Finance</span><span>Nonprofit</span></div><div class="dm-grid">' + "".join(
-        f'<div class="dm-vendor"><span class="dm-av" style="background:{c}">{n[0]}</span><div><b>{n}</b><span>{b} · {i}</span></div></div>' for n, b, i, c in members) + "</div>"
-    profile = """<div class="dm-prof"><span class="dm-av lg" style="background:#b45309">K</span><div><h5>Kevin Nguyen</h5><p>Owner · Nguyen CPA Group</p><p class="dm-tags"><span>Finance</span><span>Small business tax</span><span>Member since 2021</span></p></div></div>
-<p class="dm-about">Helps local owners with bookkeeping, payroll and tax planning. Looking to meet commercial lenders and HR consultants.</p>
-<div class="dm-actions"><span class="dm-b">Send a referral</span><span class="dm-b ghost">Visit website</span></div>"""
-    refs = [("Aisha Bello → Kevin Nguyen", "Bookkeeping for a new property client", "Sent"), ("Kevin Nguyen → Luis Martínez", "Custom shelving for a client office", "Closed: won"),
-            ("Priya Shah → Daniel Okafor", "Coffee for the spring gala", "In progress")]
-    referrals = '<div class="dm-row3"><div class="dm-card"><p class="dm-k">Referrals this quarter</p><b class="dm-big">42</b></div><div class="dm-card"><p class="dm-k">Closed business</p><b class="dm-big">17</b></div><div class="dm-card"><p class="dm-k">Members active</p><b class="dm-big">86%</b></div></div><ul class="dm-list">' + "".join(
-        f'<li><div><b>{a}</b><span>{d}</span></div><em>{s}</em></li>' for a, d, s in refs) + "</ul>"
-    messages = '<ul class="dm-list"><li><div><b>Grace Thompson</b><span>Loved your talk at the breakfast. Coffee next week?</span></div><em>2h</em></li><li><div><b>Chamber staff</b><span>Reminder: Business After Hours is Thursday at 5:30.</span></div><em>1d</em></li></ul>'
-    panels = (_panel(pid, "directory", directory, True) + _panel(pid, "profile", profile) + _panel(pid, "referrals", referrals) +
-              _panel(pid, "messages", messages, concept_note="In-app member messaging is planned."))
-    inner = '<div class="dm-app"><div class="dm-ebar"><span class="dm-elogo">RBA</span><b>Riverside Business Association</b><span class="dm-pill">Members</span></div>' + _tabs(pid, tabs) + f'<div class="dm-panels">{panels}</div></div>'
-    legend = _legend('Fictional association and members. Numbers are illustrative. <span class="dm-concept">Concept</span> items are planned.')
-    return f'<div class="dm" data-demo>{_frame("members.riversidebusiness · {{PLAIN_VYBX}} Engage", inner)}</div>{legend}'
+    tabs = [("checkin", "Check in", False), ("here", "Who's here", False), ("directory", "Directory", False), ("seats", "Industry seats", False),
+            ("news", "News &amp; meetings", False), ("staff", "Staff", False), ("messages", "Messages", True)]
+    byid = {m[0]: m for m in MEMBERS}
+    checkin = f"""<div class="eg-banner">{_eimg("banner", 900, 300, "eg-bimg", "Coffee and pastries on a networking breakfast table")}<div class="eg-bshade"></div>
+<div class="eg-bcopy"><p class="eg-bk">Breakfast Lead Share · Tuesday 7:30 AM</p><h4>Riverside Business Network</h4><p>Main Street Café, back room</p></div></div>
+<div class="eg-screen"><div class="eg-qr" aria-hidden="true"></div><div><p class="dm-k">Room screen</p><b>Scan to check in</b><p>Members tap their name. Visitors check in as a guest so the host can follow up.</p>
+<p class="eg-count"><b data-here-count>{len(HERE)}</b> checked in so far</p></div></div>"""
+    here_rows = "".join(f'<li data-open="{i}"><span class="eg-ini sm">{_initials(byid[i][1])}</span><div><b>{byid[i][1]}</b><span>{byid[i][3]} · {byid[i][6]}</span></div><em>Member</em></li>' for i in HERE)
+    here = (f'<p class="dm-cap" style="margin:0 0 10px">Tuesday Breakfast Lead Share · tap anyone to see their profile</p><ul class="dm-list eg-here" data-here-list>{here_rows}'
+            '<li><span class="eg-ini sm g">JR</span><div><b>Jamie Rivera</b><span>Visiting · Rivera Insurance</span></div><em class="g">Guest</em></li></ul>')
+    cards = "".join(
+        f'<button type="button" class="eg-card" data-open="{m[0]}" data-cat="{m[4]}" data-search="{(m[1]+" "+m[3]+" "+m[4]+" "+m[6]+" "+m[8]).lower()}">{_eimg(m[5], 320, 180)}<span class="eg-cbody"><b>{m[1]}</b><span>{m[3]}</span><em>{m[4]}</em></span></button>'
+        for m in MEMBERS)
+    chips = '<button type="button" class="on" data-cat="">All</button>' + "".join(f'<button type="button" data-cat="{c}">{c}</button>' for c in CATS)
+    directory = (f'<div data-dir-list><input class="dm-search eg-search" type="search" placeholder="Search members, businesses or what they\'re looking for" aria-label="Search members">'
+                 f'<div class="dm-chips eg-filters">{chips}</div><div class="eg-grid">{cards}</div><p class="eg-empty" hidden>No members match. Try another search.</p></div>'
+                 f'<div class="eg-detail" data-dir-detail hidden><button type="button" class="eg-back" data-back>← Back to directory</button><div data-detail-body></div></div>')
+    seats_rows = "".join(f'<li><div><b>{m[6]}</b><span>{m[3]}</span></div><em>Filled</em></li>' for m in MEMBERS[:6])
+    seats = ('<p class="dm-cap" style="margin:0 0 10px">One member per industry keeps referrals flowing to the right person.</p>'
+             f'<ul class="dm-list eg-seats">{seats_rows}<li><div><b>Insurance</b><span>Open seat</span></div><em class="open">Open</em></li><li><div><b>Photography</b><span>Open seat</span></div><em class="open">Open</em></li></ul>')
+    news = ('<ul class="dm-list"><li><div><b>Welcome our newest member</b><span>Grace Thompson of Main Street Flower Shop joined this month.</span></div><em>Today</em></li>'
+            '<li><div><b>Business After Hours moves to the Town Green</b><span>Thursday, 5:30 PM. Bring a guest who could use an introduction.</span></div><em>2 days ago</em></li>'
+            '<li><div><b>Update your profile</b><span>Add who you\'re looking to meet so members know who to send your way.</span></div><em>Last week</em></li></ul>')
+    meetings = ('<ul class="dm-list"><li><time>Tue 7:30</time><div><b>Breakfast Lead Share</b><span>Main Street Café</span></div><em>Weekly</em></li>'
+                '<li><time>Thu 12:00</time><div><b>Lunch &amp; Learn: Getting found online</b><span>Riverside Library, Room B</span></div><em>This week</em></li>'
+                '<li><time>Thu 5:30</time><div><b>Business After Hours</b><span>Town Green pavilion</span></div><em>Social</em></li></ul>')
+    staff_rows = "".join(f'<li><div><b>{byid[i][1]}</b><span>{byid[i][3]}</span></div><em>Present</em></li>' for i in HERE[:4])
+    staff = ('<p class="dm-note" style="background:#eef2ff;color:#3730a3">Staff and group leaders see attendance and member details in their own dashboard.</p>'
+             '<div class="dm-row3"><div class="dm-card"><p class="dm-k">Today</p><b>Breakfast Lead Share</b><span>Sample meeting</span></div>'
+             '<div class="dm-card"><p class="dm-k">Checked in</p><b data-here-count2>6 members · 1 guest</b><span>Live attendance</span></div>'
+             '<div class="dm-card"><p class="dm-k">Follow-up</p><b>1 guest to contact</b><span>Jamie Rivera</span></div></div>'
+             f'<ul class="dm-list" style="margin-top:10px">{staff_rows}</ul>')
+    messages = '<ul class="dm-list"><li><div><b>Kevin Nguyen</b><span>Great meeting you this morning. Coffee next week?</span></div><em>2h</em></li></ul>'
+    panels = (_panel(pid, "checkin", checkin, True) + _panel(pid, "here", here) + _panel(pid, "directory", directory) + _panel(pid, "seats", seats) +
+              _panel(pid, "news", '<p class="dm-k" style="margin:0 0 8px">Announcements</p>' + news + '<p class="dm-k" style="margin:16px 0 8px">Upcoming meetings</p>' + meetings) + _panel(pid, "staff", staff) +
+              _panel(pid, "messages", messages, concept_note="Member-to-member messaging and referral tracking are planned, not yet available."))
+    inner = ('<div class="dm-app"><div class="dm-ebar"><span class="dm-elogo eg-logo">RBN</span><b>Riverside Business Network</b><span class="dm-pill dm-pill-sample">Sample Group</span></div>'
+             + _tabs(pid, tabs) + f'<div class="dm-panels">{panels}</div><p class="eg-toast" role="status" aria-live="polite" hidden></p></div>')
+    desk = _frame("riversidebusiness · {{PLAIN_VYBX}} Engage", inner)
+    p1 = f"""<div class="dm-ptop">Riverside Business Network</div>
+<div class="eg-pcheck" data-ci>
+{_eimg("badges", 360, 220, "dm-cover")}
+<div class="eg-pci"><p class="dm-k">Breakfast Lead Share</p><b>Tuesday · 7:30 AM</b><span>Main Street Café</span>
+<div class="eg-ci-form" data-ci-form><p>Tap your name to check in</p><button type="button" class="eg-name" data-ci-me>Jordan Lee · Lee Law Group</button>
+<button type="button" class="eg-guest" data-ci-guest>Visiting today? Check in as a guest</button></div>
+<div class="eg-ci-done" data-ci-done hidden><span class="eg-tick" aria-hidden="true">✓</span><b data-ci-msg>You're checked in, Jordan!</b><button type="button" class="dm-b" data-goto="here">See who's here</button><button type="button" class="eg-reset" data-ci-reset>Reset demo</button></div>
+</div></div>"""
+    p2 = f'<div class="dm-ptop">Member profile</div><div class="eg-pprof" data-phone-profile>{_profile_html(byid["kn"])}</div>'
+    phones = f'<div class="dm-phones eg-phones">{_phone(p1, "p1")}{_phone(p2, "p2")}</div>'
+    tpl = "".join(f'<template data-profile="{m[0]}">{_profile_html(m)}</template>' for m in MEMBERS)
+    legend = _legend('Fictional networking group, members and businesses. Try checking in, searching the directory and opening a profile. <span class="dm-concept">Concept</span> items are planned.')
+    return f'<div class="dm dm-stage-eng" data-demo data-engage>{desk}{phones}{tpl}</div>{legend}'
+
+ENGAGE_JS = """<script>(function(){document.querySelectorAll('[data-engage]').forEach(function(d){
+var toast=d.querySelector('.eg-toast'),tt;
+function say(m){if(!toast)return;toast.textContent=m;toast.hidden=false;clearTimeout(tt);tt=setTimeout(function(){toast.hidden=true;},3200);}
+d.addEventListener('click',function(e){var b=e.target.closest('[data-demo-msg]');if(b&&d.contains(b)){e.preventDefault();say(b.getAttribute('data-demo-msg'));}});
+function tpl(id){var t=d.querySelector('template[data-profile="'+id+'"]');return t?t.innerHTML:'';}
+var list=d.querySelector('[data-dir-list]'),det=d.querySelector('[data-dir-detail]'),body=d.querySelector('[data-detail-body]'),phone=d.querySelector('[data-phone-profile]');
+function selectTab(key){var t=d.querySelector('[role=tab][data-tab="'+key+'"]');if(t)t.click();}
+function open(id){if(!id)return;body.innerHTML=tpl(id);list.hidden=true;det.hidden=false;if(phone)phone.innerHTML=tpl(id);selectTab('directory');}
+d.addEventListener('click',function(e){var o=e.target.closest('[data-open]');if(o&&d.contains(o)&&!o.closest('template')){open(o.getAttribute('data-open'));}});
+var back=d.querySelector('[data-back]');if(back)back.addEventListener('click',function(){det.hidden=true;list.hidden=false;});
+var q=d.querySelector('.eg-search'),cat='',chips=d.querySelectorAll('.eg-filters button'),empty=d.querySelector('.eg-empty');
+function filt(){var s=(q.value||'').toLowerCase().trim(),n=0;d.querySelectorAll('.eg-card').forEach(function(c){var ok=(!cat||c.getAttribute('data-cat')===cat)&&(!s||c.getAttribute('data-search').indexOf(s)>-1);c.hidden=!ok;if(ok)n++;});empty.hidden=n>0;}
+if(q)q.addEventListener('input',filt);
+chips.forEach(function(c){c.addEventListener('click',function(){chips.forEach(function(x){x.classList.toggle('on',x===c);});cat=c.getAttribute('data-cat');filt();});});
+var form=d.querySelector('[data-ci-form]'),done=d.querySelector('[data-ci-done]'),msg=d.querySelector('[data-ci-msg]'),hl=d.querySelector('[data-here-list]'),cnt=d.querySelector('[data-here-count]'),added=null;
+function checkin(guest){form.hidden=true;done.hidden=false;msg.textContent=guest?"Welcome! You're checked in as a guest.":"You're checked in, Jordan!";
+ if(!added&&hl){added=document.createElement('li');added.className='eg-new';added.innerHTML=guest?'<span class="eg-ini sm g">YG</span><div><b>You (guest)</b><span>Just checked in</span></div><em class="g">Guest</em>':'<span class="eg-ini sm">JL</span><div><b>Jordan Lee</b><span>Lee Law Group · Just checked in</span></div><em>Member</em>';hl.insertBefore(added,hl.firstChild);if(cnt)cnt.textContent=String(Number(cnt.textContent)+1);}}
+var me=d.querySelector('[data-ci-me]'),gu=d.querySelector('[data-ci-guest]'),rs=d.querySelector('[data-ci-reset]');
+if(me)me.addEventListener('click',function(){checkin(false);});if(gu)gu.addEventListener('click',function(){checkin(true);});
+if(rs)rs.addEventListener('click',function(){form.hidden=false;done.hidden=true;if(added){added.remove();added=null;if(cnt)cnt.textContent=String(Number(cnt.textContent)-1);}});
+});})();</script>"""
+
 
 # ---------------------------------------------------------------- VYBX Connect
 def connect_demo(pid="cn"):

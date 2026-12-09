@@ -27,3 +27,22 @@ are used. Photos with recognizable children's faces were replaced (Dec 8, 2026).
 | overlook.webp | Heron Point Overlook | photo-1664762822796-d96e69c7d506 |
 
 Retired (not used): photo-1764662367028-9d70a9942d95 and photo-1514793302631-293f95fcd7e7 (children's faces).
+
+## VYBX Engage sample (Riverside Business Network) and homepage cards
+
+Local copies in `assets/engage/` (Unsplash License; no recognizable faces). Selected Dec 8, 2026.
+
+| Local file | Use | Unsplash image ID |
+|---|---|---|
+| banner.webp | Breakfast meeting banner (coffee and pastries) | photo-1695643912250-6f8073fea915 |
+| badges.webp | Check-in phone header (name badges and markers) | photo-1516384100354-0e0bbc0d2e00 |
+| handshake.webp | Homepage Engage card (hands only) | photo-1638262052640-82e94d64664a |
+| bakery.webp | Riverside Bakehouse | photo-1726981897420-0778c14deedf |
+| cpa.webp | Nguyen CPA Group | photo-1706169582307-8ae586631e8a |
+| realty.webp | Bello Realty | photo-1560518883-ce09059eeffa |
+| print.webp | Becker Print & Sign | photo-1503694978374-8a2fa686963a |
+| landscape.webp | Greenway Landscaping | photo-1784293449032-200db587788c |
+| yoga.webp | Stillwater Yoga | photo-1761971975651-4fdd4abc200f |
+| florist.webp | Main Street Flower Shop | photo-1762424361024-766d1a44f54e |
+| tech.webp | Patel IT Solutions | photo-1511385348-a52b4a160dc2 |
+| pantry.webp | Homepage Connect card (pantry jars) | photo-1645567454567-901dc409551b |

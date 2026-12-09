@@ -11,7 +11,7 @@ import hashlib, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from herofx import hero_fx, FX_JS
-from showcases import live_demo, engage_demo, connect_demo, DEMO_JS
+from showcases import live_demo, engage_demo, connect_demo, DEMO_JS, ENGAGE_JS
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(HERE)
 COMPACT = "/assets/brand/compact/vybx-main-compact.png"
@@ -274,9 +274,9 @@ home = f"""
 <p class="eyebrow">Our solutions</p>
 <h2>Three solutions. One managed platform.</h2>
 <div class="sol3-grid">
-<a class="sol-card c-live" href="/live/"><h3 class="sname">Live</h3><p class="t">Events &amp; Destination Experiences</p><p class="d">For festivals, community events, towns, cities and tourism organizations. Help visitors discover events, local businesses, restaurants, landmarks and attractions.</p><span class="text-link">Explore Live →</span></a>
-<a class="sol-card c-engage" href="/engage/"><h3 class="sname">Engage</h3><p class="t">Membership &amp; Networking Engagement</p><p class="d">For chambers of commerce, business associations and professional groups. Help members find each other, build relationships, share opportunities and stay engaged.</p><span class="text-link">Explore Engage →</span></a>
-<a class="sol-card c-connect" href="/connect/"><h3 class="sname">Connect</h3><p class="t">Community Resources &amp; Support</p><p class="d">For nonprofits, local governments and coalitions. Help individuals and families find housing, food and clothing assistance, domestic violence support and other essential services.</p><span class="text-link">Explore Connect →</span></a>
+<a class="sol-card c-live" href="/live/"><span class="sol-media"><img src="/assets/showcase/photos/hero.webp" width="1100" height="440" alt="Festival street with colorful market stalls" loading="lazy" decoding="async"><span class="sol-chip">Festival guide · Schedule · Map</span></span><h3 class="sname">Live</h3><p class="t">Events &amp; Destination Experiences</p><p class="d">For festivals, community events, towns, cities and tourism organizations. Help visitors discover events, local businesses, restaurants, landmarks and attractions.</p><span class="text-link">Explore Live →</span></a>
+<a class="sol-card c-engage" href="/engage/"><span class="sol-media"><img src="/assets/engage/handshake.webp" width="480" height="270" alt="Two business people shaking hands over a table" loading="lazy" decoding="async"><span class="sol-chip">Check in · Who&#39;s here · Directory</span></span><h3 class="sname">Engage</h3><p class="t">Membership &amp; Networking Engagement</p><p class="d">For chambers of commerce, business associations and professional groups. Help members find each other, build relationships, share opportunities and stay engaged.</p><span class="text-link">Explore Engage →</span></a>
+<a class="sol-card c-connect" href="/connect/"><span class="sol-media"><img src="/assets/engage/pantry.webp" width="480" height="270" alt="Jars of food staples on a pantry shelf" loading="lazy" decoding="async"><span class="sol-chip">Food · Housing · Clothing</span></span><h3 class="sname">Connect</h3><p class="t">Community Resources &amp; Support</p><p class="d">For nonprofits, local governments and coalitions. Help individuals and families find housing, food and clothing assistance, domestic violence support and other essential services.</p><span class="text-link">Explore Connect →</span></a>
 </div>
 <div class="insights-bar" id="insights"><h3 class="sname sname-sm">Insights</h3><span class="d">Shared reporting and analytics across all three solutions: see participation, engagement and impact in one place. Not a separate product, it's built in.</span></div>
 </div>
@@ -308,7 +308,7 @@ home = f"""
 
 {CREDS}
 {closing()}
-{DEMO_JS}
+{DEMO_JS}{ENGAGE_JS}
 """
 page("/", "VYBX — We Build the Connections. You Build the Community.",
      "VYBX helps organizations bring people, places and resources together through customized digital experiences, from setup to ongoing management.", home)
@@ -417,7 +417,7 @@ def solution(path, title, lockup, kicker, h1, lede, serves, problems, demo, ux, 
 </div>
 </section>
 {closing("See it for your organization.", "Request a demonstration and we'll walk you through the experience with your goals in mind.", slug)}
-{DEMO_JS}
+{DEMO_JS}{ENGAGE_JS}
 """
     page(path, title, lede.replace("<", "").replace(">", "")[:160], body, current=path)
 
@@ -525,22 +525,23 @@ solution(
 solution(
     "/engage/", "VYBX Engage — Membership & Networking Engagement", mark("Engage"), "Membership &amp; Networking Engagement",
     "Give members a reason to stay connected all year.",
-    "A member directory people actually use, profiles that make introductions easy, and referrals that turn into business. We configure it around your organization and manage it for you.",
+    "Members check in at meetings, see who's in the room, and find the right people through profiles that say who they want to meet and who they refer. We configure it around your organization and manage it for you.",
     ["Chambers of commerce", "Business associations", "Networking groups", "Professional organizations"],
     [("Members don't know each other", "Directories are out of date PDFs, so members can't find the right people."),
      ("Value is hard to see", "Members renew when they can see what membership did for them."),
      ("Engagement fades between events", "Relationships start at an event and stall the week after."),
-     ("Leaders lack a clear picture", "It's hard to tell who's active and what's working.")],
+     ("Leaders lack a clear picture", "It's hard to see who attends and who needs a follow-up.")],
     engage_demo("en"),
-    "Members search the directory, open a profile and pass along a referral, all from their phone or computer.",
-    ["Member directories and profiles", "Member dashboards with secure emailed-code sign-in", "Referral and lead sharing between members"],
+    "Follow a member through a networking breakfast: check in, see who's here, search the directory and open a profile to see who they want to meet.",
+    ["Meeting and guest check-in", "Who's here", "Member directories and profiles", "Industry seats", "Referral preferences and desired introductions", "Announcements and events", "Staff dashboards and attendance reporting"],
     None,
-    ["Member communications and messaging", "Events and meeting information with VYBX Live", "Engagement tracking and organization dashboards with VYBX Insights", "Membership applications, tiers and renewals"],
-    [("Discover", "We learn how your members connect today and what your leadership wants to see."),
-     ("Configure", "We set up your directory, profile fields, categories and branding, and import your members."),
-     ("Launch", "We help you invite members and show staff how to manage it."),
+    ["Member-to-member messaging", "Referral tracking", "Engagement reporting with VYBX Insights", "Membership applications, tiers and renewals"],
+    [("Discover", "We learn how your members meet and connect today, and what your leadership wants to see."),
+     ("Configure", "We set up your groups, directory, profile fields, categories, industry seats and branding, and import your members."),
+     ("Launch", "We prepare your room QR codes and check-in screen, and show staff how to manage it."),
      ("Manage", "We maintain the platform, support your staff and help you keep member profiles current.")],
-    [("Do members need a password?", "No. Members sign in with a one-time code sent to their email."),
+    [("How do members check in?", "At each meeting, members scan the room QR code and tap their name. Visitors check in as guests so the host can follow up."),
+     ("Can it handle more than one group?", "Yes. Organizations can run several groups, each with its own meetings, members and industry seats."),
      ("Can we import our current member list?", "Yes. We import your members as part of setup."),
      ("What does it cost?", "Pricing is customized to your organization's size and needs. We'll put together a proposal after our discovery call.")],
     "engage")
@@ -589,7 +590,7 @@ work = f"""
 <section class="section demo-sec">
 <div class="wrap">
 {mark("Engage")}
-<h2 class="demo-h">A business association's member network.</h2>
+<h2 class="demo-h">A networking breakfast, from the member's side.</h2>
 {engage_demo("wk2")}
 <a class="text-link" href="/engage/">More about VYBX Engage →</a>
 </div>
@@ -603,7 +604,7 @@ work = f"""
 </div>
 </section>
 {closing("Want to see it with your content?", "We'll walk you through a demonstration built around your organization.")}
-{DEMO_JS}
+{DEMO_JS}{ENGAGE_JS}
 """
 page("/work/", "Our Work & Demos — VYBX", "Interactive sample experiences for VYBX Live, Engage and Connect.", work, current="/work/")
 
