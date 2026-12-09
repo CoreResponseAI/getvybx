@@ -341,7 +341,7 @@ how = f"""
 <div class="how-item"><span class="step-n">3</span><div><h2>Launch</h2><p class="lede">We get everything ready, test it with you and support go-live.</p>
 <ul class="list">{_li(["A review with your team before anything goes public", "QR codes, links and launch materials", "A walkthrough so your staff feel confident"])}</ul></div></div>
 <div class="how-item"><span class="step-n">4</span><div><h2>Manage</h2><p class="lede">We stay with you after launch.</p>
-<ul class="list">{_li(["Hosting, maintenance and security updates", "Technical support for your team", "Content and configuration updates, as agreed", "Reporting reviews with VYBX Insights", "Planning for your next event, season or program"])}</ul></div></div>
+<ul class="list">{_li(["Hosting, maintenance and security updates", "Technical support for your team", "Content and configuration updates, as agreed", "Reporting reviews using available event and attendance reports", "Planning for your next event, season or program"])}</ul></div></div>
 </div>
 </div>
 </section>
@@ -361,7 +361,7 @@ how = f"""
 {faq("Is this software we have to run ourselves?", "No. VYBX is a managed service. We configure, launch and maintain your platform, and your team uses it without needing technical staff.")}
 {faq("How much does it cost?", "Pricing is customized to your scope, size and the services you need. We'll put together a proposal after our discovery call.")}
 {faq("Which solution do we need?", "That's what the discovery call is for. Many organizations start with one solution, often an event or a member directory, and add more later on the same platform.")}
-{faq("What happens after launch?", "We keep your platform running with technical support, maintenance and the updates we agree on, and we review results with you using VYBX Insights.")}
+{faq("What happens after launch?", "We keep your platform running with technical support, maintenance and the updates we agree on, and we review your event and attendance reports with you.")}
 </div>
 </section>
 {closing()}
