@@ -35,8 +35,8 @@ Local copies in `assets/engage/` (Unsplash License; no recognizable faces). Sele
 | Local file | Use | Unsplash image ID |
 |---|---|---|
 | banner.webp | Breakfast meeting banner (coffee and pastries) | photo-1695643912250-6f8073fea915 |
-| badges.webp | Check-in phone header and homepage Engage card (name badges and markers) | photo-1516384100354-0e0bbc0d2e00 |
-| handshake.webp | Retired from the homepage Dec 9, 2026 (too dark) | photo-1638262052640-82e94d64664a |
+| badges.webp | Check-in phone header (name badges and markers) | photo-1516384100354-0e0bbc0d2e00 |
+| handshake.webp | Homepage Engage card (hands only) | photo-1638262052640-82e94d64664a |
 | bakery.webp | Riverside Bakehouse | photo-1726981897420-0778c14deedf |
 | cpa.webp | Nguyen CPA Group | photo-1706169582307-8ae586631e8a |
 | realty.webp | Bello Realty | photo-1560518883-ce09059eeffa |
