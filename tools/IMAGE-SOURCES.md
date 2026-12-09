@@ -46,3 +46,19 @@ Local copies in `assets/engage/` (Unsplash License; no recognizable faces). Sele
 | florist.webp | Main Street Flower Shop | photo-1762424361024-766d1a44f54e |
 | tech.webp | Patel IT Solutions | photo-1511385348-a52b4a160dc2 |
 | pantry.webp | Homepage Connect card (pantry jars) | photo-1645567454567-901dc409551b |
+
+## VYBX Connect sample (Riverside Community Resource Guide)
+
+Local copies in `assets/connect/` (Unsplash License; no recognizable faces). Selected Dec 8, 2026. Riverside Community Pantry reuses `assets/engage/pantry.webp`; the event phone reuses the Live `square.webp`.
+
+| Local file | Use | Unsplash image ID |
+|---|---|---|
+| banner.webp | Guide banner (donated clothing and household items) | photo-1785595480867-2d0c7eb738b4 |
+| meals.webp | St. Luke's Community Meals | photo-1523367438061-01c055ce790c |
+| housing.webp | Riverside Housing Partners (hand with keys) | photo-1741156386380-0236c72eb6f9 |
+| clothing.webp | Second Look Closet | photo-1582719188393-bb71ca45dbb9 |
+| family.webp | Little Steps Family Center | photo-1535572290543-960a8046f5af |
+| clinic.webp | Riverside Free Clinic | photo-1655313719493-16ebe4906441 |
+| library.webp | Riverside Library Help Desk (distant, unrecognizable figures) | photo-1576164285450-6d26c5b1a2a6 |
+| helpline.webp | Safe Harbor Helpline (hand holding phone) | photo-1691256676376-357c3aa66c89 |
+| legal.webp | Legal Aid Partners | photo-1631651693480-97f1132e333d |

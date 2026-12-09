@@ -11,7 +11,7 @@ import hashlib, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from herofx import hero_fx, FX_JS
-from showcases import live_demo, engage_demo, connect_demo, DEMO_JS, ENGAGE_JS
+from showcases import live_demo, engage_demo, connect_demo, DEMO_JS, ENGAGE_JS, CONNECT_JS
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(HERE)
 COMPACT = "/assets/brand/compact/vybx-main-compact.png"
@@ -308,7 +308,7 @@ home = f"""
 
 {CREDS}
 {closing()}
-{DEMO_JS}{ENGAGE_JS}
+{DEMO_JS}{ENGAGE_JS}{CONNECT_JS}
 """
 page("/", "VYBX — We Build the Connections. You Build the Community.",
      "VYBX helps organizations bring people, places and resources together through customized digital experiences, from setup to ongoing management.", home)
@@ -417,7 +417,7 @@ def solution(path, title, lockup, kicker, h1, lede, serves, problems, demo, ux, 
 </div>
 </section>
 {closing("See it for your organization.", "Request a demonstration and we'll walk you through the experience with your goals in mind.", slug)}
-{DEMO_JS}{ENGAGE_JS}
+{DEMO_JS}{ENGAGE_JS}{CONNECT_JS}
 """
     page(path, title, lede.replace("<", "").replace(">", "")[:160], body, current=path)
 
@@ -556,7 +556,7 @@ solution(
      ("Information goes stale", "Hours, eligibility and contacts change, and lists fall behind."),
      ("Funders want to see reach", "Partners need to show how many people their services reached.")],
     connect_demo("cn"),
-    "People choose what they need, see who can help, when they're open and how to reach them, without signing in. Sensitive categories include a quick exit and collect nothing about the visit.",
+    "Follow a neighbor looking for help: choose what they need, search, open an organization to see when and where to go, and save it to their phone, all without signing in.",
     ["\"Find help today\" resource spotlight at VYBX Live events", "Organization profiles with what each partner offers", "Saved resources kept on the visitor's phone, with no account"],
     None,
     ["Year-round searchable resource directories", "Service categories, eligibility and access information", "QR-powered resource guides", "Partner-managed updates and administration", "Usage and impact reporting with VYBX Insights"],
@@ -598,13 +598,13 @@ work = f"""
 <section class="section demo-sec">
 <div class="wrap">
 {mark("Connect")}
-<h2 class="demo-h">A community resource guide.</h2>
+<h2 class="demo-h">Finding help, from the neighbor's side.</h2>
 {connect_demo("wk3")}
 <a class="text-link" href="/connect/">More about VYBX Connect →</a>
 </div>
 </section>
 {closing("Want to see it with your content?", "We'll walk you through a demonstration built around your organization.")}
-{DEMO_JS}{ENGAGE_JS}
+{DEMO_JS}{ENGAGE_JS}{CONNECT_JS}
 """
 page("/work/", "Our Work & Demos — VYBX", "Interactive sample experiences for VYBX Live, Engage and Connect.", work, current="/work/")
 

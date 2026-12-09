@@ -245,28 +245,123 @@ if(rs)rs.addEventListener('click',function(){form.hidden=false;done.hidden=true;
 
 
 # ---------------------------------------------------------------- VYBX Connect
+# Accuracy: inside VYBX Live events today = "Find help today" spotlight, organization profiles with
+# categories/search, saved resources kept on the visitor's phone (no account). The year-round guide,
+# Quick exit and "Before you go" eligibility details are Concept. Photos: Unsplash License, assets/connect/.
+CPH = "/assets/connect/"
+CCATS = [("food", "Food"), ("housing", "Housing"), ("clothing", "Clothing"), ("family", "Family"),
+         ("health", "Health"), ("everyday", "Everyday help"), ("safety", "Safety &amp; support")]
+CCAT = dict(CCATS)
+ORGS = [
+    ("pantry", "Riverside Community Pantry", "food", "/assets/engage/pantry.webp", "Groceries and fresh produce",
+     "A neighborhood pantry run by volunteers. Stop by for groceries, fresh produce and household basics.",
+     ["Groceries", "Fresh produce", "Baby supplies"], "Wed 3–7 PM · Sat 9 AM–12 PM", "214 Mill Street", "(555) 010-3101", "No ID or proof of income needed. Bring a bag if you can."),
+    ("meals", "St. Luke's Community Meals", "food", CPH + "meals.webp", "Free hot dinner, every day",
+     "A free, sit-down dinner open to everyone. No sign-up and no questions asked.",
+     ["Hot meals", "Take-home plates"], "Daily 5–6:30 PM", "40 Church Street", "(555) 010-3102", "Open to everyone. Just come in."),
+    ("housing", "Riverside Housing Partners", "housing", CPH + "housing.webp", "Rental and utility assistance",
+     "Helps families stay housed with emergency rent and utility help, and finds housing for those who need it.",
+     ["Rent help", "Utility bills", "Housing search"], "Mon–Fri 9 AM–5 PM · Walk-ins Tue", "88 Oak Avenue, Suite 2", "(555) 010-3103", "Bring a lease or a past-due notice if you have one."),
+    ("closet", "Second Look Closet", "clothing", CPH + "clothing.webp", "Clothing and shoes for all ages",
+     "Free clothing, shoes and coats for children and adults, including outfits for job interviews.",
+     ["Clothing", "Winter coats", "Interview outfits"], "Thu 10 AM–4 PM", "12 Station Road", "(555) 010-3104", "Up to two visits a month per household."),
+    ("steps", "Little Steps Family Center", "family", CPH + "family.webp", "Parenting support and child care referrals",
+     "Playgroups, parenting classes and help finding affordable child care.",
+     ["Parenting classes", "Child care referrals", "Playgroups"], "Mon–Thu 9 AM–6 PM", "301 Elm Street", "(555) 010-3105", "Free for families with children under 6."),
+    ("clinic", "Riverside Free Clinic", "health", CPH + "clinic.webp", "Primary care on a sliding scale",
+     "Checkups, prescriptions and referrals for adults without insurance.",
+     ["Checkups", "Prescriptions", "Referrals"], "Tue &amp; Thu 5–8 PM", "17 Hospital Drive", "(555) 010-3106", "Call ahead for an appointment. Walk-ins when space allows."),
+    ("library", "Riverside Library Help Desk", "everyday", CPH + "library.webp", "Forms, job search and digital help",
+     "Staff help with applications, résumés, printing and getting online.",
+     ["Job search", "Applications", "Computer help"], "Daily 10 AM–8 PM", "1 Library Square", "(555) 010-3107", "Library card not required."),
+    ("harbor", "Safe Harbor Helpline", "safety", CPH + "helpline.webp", "Confidential support, call or text",
+     "Confidential support for anyone affected by domestic violence, any time of day.",
+     ["24-hour support", "Safety planning", "Shelter referrals"], "24 hours a day", "Call or text", "(555) 010-3108", "You don't need to give your name."),
+    ("legal", "Legal Aid Partners", "safety", CPH + "legal.webp", "Protective orders and legal advice",
+     "Free legal advice and help with protective orders, housing and family matters.",
+     ["Protective orders", "Tenant rights", "Family law"], "Mon–Fri 9 AM–5 PM", "55 Court Street", "(555) 010-3109", "Free for people who qualify."),
+]
+
+def _cimg(src, w, h, cls="", alt=""):
+    a = f'alt="{alt}"' if alt else 'alt="" aria-hidden="true"'
+    return f'<img class="{cls}" src="{src}" width="{w}" height="{h}" {a} loading="lazy" decoding="async">'
+
+def _org_html(o):
+    oid, name, cat, img, short, about, offers, hours, addr, phone, before = o
+    chips = "".join(f"<span>{x}</span>" for x in offers)
+    where = "" if addr == "Call or text" else f'<button type="button" data-demo-msg="Demo only: this would open directions to {addr}.">Directions</button>'
+    return (f'<div class="eg-prof cn-prof">{_cimg(img, 320, 180, "eg-cover")}<div class="eg-pbody cn-pbody">'
+            f'<h5>{name}</h5><p class="eg-tags"><span class="cn-cat">{CCAT[cat]}</span></p><p class="eg-does">{about}</p>'
+            f'<div class="eg-field"><b>What they offer</b><p class="eg-chips">{chips}</p></div>'
+            f'<div class="eg-field"><b>When</b><p>{hours}</p></div><div class="eg-field"><b>Where</b><p>{addr}</p></div>'
+            f'<div class="eg-field"><b>Before you go <span class="dm-concept">Concept</span></b><p>{before}</p></div>'
+            f'<div class="eg-contact"><button type="button" data-demo-msg="Demo only: this would call {phone} from your phone.">Call</button>{where}'
+            f'<button type="button" class="cn-save" data-save="{oid}" aria-pressed="false">Save</button></div>'
+            f'<p class="cn-privacy">Saved resources stay on this phone. No account needed.</p></div></div>')
+
 def connect_demo(pid="cn"):
-    cats = [("housing", "Housing help"), ("food", "Food"), ("clothing", "Clothing"), ("family", "Family services"), ("health", "Health & support"), ("safety", "Safety & support")]
-    tabs = [(k, l, False) for k, l in cats]
-    data = {
-        "housing": [("Riverside Housing Partners", "Rental and utility assistance", "Mon–Fri 9–5 · Walk-ins Tue"), ("Hope Street Shelter", "Emergency shelter", "Open 24 hours")],
-        "food": [("Riverside Community Pantry", "Groceries, no ID needed", "Wed 3–7 · Sat 9–12"), ("St. Luke's Hot Meals", "Free dinner", "Daily 5–6:30 PM")],
-        "clothing": [("Second Look Closet", "Clothing and shoes for all ages", "Thu 10–4"), ("Coats for Kids", "Winter coats, sizes 2–16", "Nov–Feb, Sat 10–2")],
-        "family": [("Little Steps Family Center", "Parenting support and child care referrals", "Mon–Thu 9–6"), ("Riverside Library Help Desk", "Forms, job search and digital help", "Daily 10–8")],
-        "health": [("Riverside Free Clinic", "Primary care, sliding scale", "Tue & Thu evenings"), ("Neighbor Recovery Line", "Peer support, call or text", "Every day 8 AM–10 PM")],
-        "safety": [("Safe Harbor Helpline", "Confidential support, call or text", "24 hours a day"), ("Legal Aid Partners", "Protective orders and legal advice", "Mon–Fri 9–5")],
-    }
-    panels = ""
-    for i, (k, label) in enumerate(cats):
-        rows = "".join(f'<li><div><b>{n}</b><span>{d}</span><span class="dm-hours">{h}</span></div><span class="dm-b sm">Call</span></li>' for n, d, h in data[k])
-        extra = ""
-        if k == "safety":
-            extra = '<div class="dm-safe"><span class="dm-exit">Quick exit</span><p>No account, no sign-in, and nothing saved about your visit. Use Quick exit to leave this page instantly.</p></div>'
-        panels += _panel(pid, k, extra + f'<ul class="dm-list dm-res">{rows}</ul>', i == 0)
-    inner = ('<div class="dm-app dm-connect"><div class="dm-ebar"><span class="dm-elogo">RC</span><b>Riverside Community Resource Guide</b><span class="dm-pill">No sign-in needed</span></div>'
-             '<div class="dm-search">What do you need help with?</div>' + _tabs(pid, tabs) + f'<div class="dm-panels">{panels}</div></div>')
-    legend = _legend('<span class="dm-concept">Concept</span> Year-round resource guide with fictional organizations. The "Find help today" resource spotlight inside VYBX Live events is available today.')
-    return f'<div class="dm" data-demo>{_frame("help.riverside · {{PLAIN_VYBX}} Connect", inner)}</div>{legend}'
+    tabs = [("find", "Find help", False), ("saved", 'Saved <span class="cn-n" data-saved-n>0</span>', False),
+            ("safety", "Safety &amp; support", False), ("partners", "Partner updates", True)]
+    by = {o[0]: o for o in ORGS}
+    tiles = '<button type="button" class="on" data-cat="">All</button>' + "".join(f'<button type="button" data-cat="{k}"><i class="cn-i cn-{k}" aria-hidden="true"></i>{l}</button>' for k, l in CCATS)
+    cards = "".join(
+        f'<button type="button" class="eg-card" data-open="{o[0]}" data-cat="{o[2]}" data-search="{(o[1]+" "+CCAT[o[2]]+" "+o[4]+" "+" ".join(o[6])).lower()}">{_cimg(o[3], 320, 180)}'
+        f'<span class="eg-cbody"><b>{o[1]}</b><span>{o[4]}</span><em>{CCAT[o[2]]}</em><span class="cn-hours">{o[7]}</span></span></button>' for o in ORGS)
+    find = (f'<div data-dir-list><div class="eg-banner cn-banner">{_cimg(CPH + "banner.webp", 900, 300, "eg-bimg", "Donated clothing and household items in boxes")}<div class="eg-bshade"></div>'
+            '<div class="eg-bcopy"><p class="eg-bk">Riverside Community Resource Guide</p><h4>What do you need help with?</h4><p>Free and low-cost help near you. No sign-in needed.</p></div></div>'
+            '<input class="dm-search eg-search cn-search" type="search" placeholder="Search for food, rent help, coats, a clinic…" aria-label="Search resources">'
+            f'<div class="dm-chips eg-filters cn-filters">{tiles}</div><div class="eg-grid">{cards}</div><p class="eg-empty" hidden>Nothing matches yet. Try another word, or call 211 for help.</p></div>'
+            '<div class="eg-detail" data-dir-detail hidden><button type="button" class="eg-back" data-back>← Back to resources</button><div data-detail-body></div></div>')
+    saved = ('<p class="dm-cap" style="margin:0 0 10px">Saved on this phone only. Nothing is sent anywhere and no account is created.</p>'
+             '<ul class="dm-list" data-saved-list></ul><p class="cn-empty" data-saved-empty>Nothing saved yet. Tap <b>Save</b> on any resource to keep it here.</p>')
+    srows = "".join(f'<li data-open="{i}"><div><b>{by[i][1]}</b><span>{by[i][4]} · {by[i][7]}</span></div><em>Open</em></li>' for i in ("harbor", "legal"))
+    safety = ('<div class="dm-safe cn-safe"><button type="button" class="dm-exit" data-demo-msg="Demo only: Quick exit would instantly replace this page with a neutral website.">Quick exit</button>'
+              '<p>No account, no sign-in and nothing saved about your visit. <span class="dm-concept">Concept</span> Quick exit leaves the page instantly.</p></div>'
+              f'<ul class="dm-list" style="margin-top:12px">{srows}</ul>')
+    partners = ('<ul class="dm-list"><li><div><b>Riverside Community Pantry</b><span>Extra Saturday hours through January</span></div><em>Updated today</em></li>'
+                '<li><div><b>Second Look Closet</b><span>Winter coats in all sizes now available</span></div><em>2 days ago</em></li>'
+                '<li><div><b>Riverside Housing Partners</b><span>Walk-in hours moved to Tuesday mornings</span></div><em>Last week</em></li></ul>')
+    panels = (_panel(pid, "find", find, True) + _panel(pid, "saved", saved) + _panel(pid, "safety", safety) +
+              _panel(pid, "partners", partners, concept_note="Partners updating their own hours and services is planned, not yet available."))
+    inner = ('<div class="dm-app"><div class="dm-ebar"><span class="dm-elogo cn-logo">RC</span><b>Riverside Community Resource Guide</b>'
+             '<span class="dm-pill dm-pill-sample">Sample Guide</span></div>' + _tabs(pid, tabs) +
+             f'<div class="dm-panels">{panels}</div><p class="eg-toast" role="status" aria-live="polite" hidden></p></div>')
+    desk = _frame("help.riverside · {{PLAIN_VYBX}} Connect", inner)
+    spot = "".join(f'<li data-open="{i}"><div><span class="cn-ti">Table {t}</span><b>{by[i][1]}</b><span>{by[i][4]}</span></div></li>'
+                   for i, t in (("pantry", 4), ("housing", 7), ("closet", 9), ("clinic", 12)))
+    p1 = (f'<div class="dm-ptop">Riverside Community Day</div>{_cimg("/assets/showcase/photos/square.webp", 360, 200, "dm-cover")}'
+          '<div class="cn-p1"><span class="cn-avail">Available today</span><p class="dm-k">At this event</p><b>Find help today</b>'
+          f'<span class="cn-sub">Local organizations are here until 3 PM. Tap one to see how they can help.</span><ul class="cn-spot">{spot}</ul></div>')
+    p2 = f'<div class="dm-ptop">Organization</div><div class="eg-pprof" data-phone-profile>{_org_html(by["pantry"])}</div>'
+    phones = f'<div class="dm-phones eg-phones">{_phone(p1, "p1")}{_phone(p2, "p2")}</div>'
+    tpl = "".join(f'<template data-profile="{o[0]}">{_org_html(o)}</template>' for o in ORGS)
+    names = "".join(f'<template data-oname="{o[0]}">{o[1]}|{o[4]}</template>' for o in ORGS)
+    legend = _legend('Fictional guide and organizations. The &ldquo;Find help today&rdquo; spotlight, organization profiles and saved resources work inside VYBX Live events today. '
+                     'The year-round guide, &ldquo;Before you go&rdquo; details, Quick exit and partner updates are <span class="dm-concept">Concept</span>.')
+    return f'<div class="dm dm-stage-eng dm-stage-cn" data-demo data-connect>{desk}{phones}{tpl}{names}</div>{legend}'
+
+CONNECT_JS = """<script>(function(){document.querySelectorAll('[data-connect]').forEach(function(d){
+var toast=d.querySelector('.eg-toast'),tt;
+function say(m){if(!toast)return;toast.textContent=m;toast.hidden=false;clearTimeout(tt);tt=setTimeout(function(){toast.hidden=true;},3200);}
+function tpl(id){var t=d.querySelector('template[data-profile="'+id+'"]');return t?t.innerHTML:'';}
+var saved=[],list=d.querySelector('[data-dir-list]'),det=d.querySelector('[data-dir-detail]'),body=d.querySelector('[data-detail-body]'),phone=d.querySelector('[data-phone-profile]');
+function sync(){d.querySelectorAll('[data-save]').forEach(function(b){var on=saved.indexOf(b.getAttribute('data-save'))>-1;b.setAttribute('aria-pressed',on?'true':'false');b.textContent=on?'Saved \\u2713':'Save';});
+ var n=d.querySelector('[data-saved-n]');if(n)n.textContent=saved.length;var ul=d.querySelector('[data-saved-list]'),em=d.querySelector('[data-saved-empty]');
+ if(ul){ul.innerHTML=saved.map(function(id){var p=d.querySelector('template[data-oname="'+id+'"]').innerHTML.split('|');return '<li data-open="'+id+'"><div><b>'+p[0]+'</b><span>'+p[1]+'</span></div><em>Open</em></li>';}).join('');}
+ if(em)em.hidden=saved.length>0;}
+function selectTab(k){var t=d.querySelector('[role=tab][data-tab="'+k+'"]');if(t)t.click();}
+function open(id){body.innerHTML=tpl(id);list.hidden=true;det.hidden=false;if(phone)phone.innerHTML=tpl(id);selectTab('find');sync();}
+d.addEventListener('click',function(e){
+ var m=e.target.closest('[data-demo-msg]');if(m&&d.contains(m)){e.preventDefault();say(m.getAttribute('data-demo-msg'));return;}
+ var s=e.target.closest('[data-save]');if(s&&d.contains(s)){var id=s.getAttribute('data-save'),i=saved.indexOf(id);if(i>-1){saved.splice(i,1);say('Removed from saved resources.');}else{saved.push(id);say('Saved on this phone. No account needed.');}sync();return;}
+ var o=e.target.closest('[data-open]');if(o&&d.contains(o)){open(o.getAttribute('data-open'));}});
+var back=d.querySelector('[data-back]');if(back)back.addEventListener('click',function(){det.hidden=true;list.hidden=false;});
+var q=d.querySelector('.cn-search'),cat='',chips=d.querySelectorAll('.cn-filters button'),empty=d.querySelector('[data-dir-list] .eg-empty');
+function filt(){var s=(q.value||'').toLowerCase().trim(),n=0;d.querySelectorAll('[data-dir-list] .eg-card').forEach(function(c){var ok=(!cat||c.getAttribute('data-cat')===cat)&&(!s||s.split(/\\s+/).every(function(w){return c.getAttribute('data-search').indexOf(w)>-1;}));c.hidden=!ok;if(ok)n++;});empty.hidden=n>0;}
+if(q)q.addEventListener('input',filt);
+chips.forEach(function(c){c.addEventListener('click',function(){chips.forEach(function(x){x.classList.toggle('on',x===c);});cat=c.getAttribute('data-cat');filt();});});
+sync();});})();</script>"""
+
 
 DEMO_JS = """<script>(function(){document.querySelectorAll('[data-demo]').forEach(function(d){
 var tabs=[].slice.call(d.querySelectorAll('[role=tab]'));
