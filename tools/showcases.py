@@ -246,7 +246,7 @@ if(rs)rs.addEventListener('click',function(){form.hidden=false;done.hidden=true;
 
 # ---------------------------------------------------------------- VYBX Connect
 # Accuracy: inside VYBX Live events today = "Find help today" spotlight, organization profiles with
-# categories/search, saved resources kept on the visitor's phone (no account). The year-round guide,
+# categories/search, saved resources kept in the visitor's browser for that event (no account). The year-round guide,
 # Quick exit and "Before you go" eligibility details are Concept. Photos: Unsplash License, assets/connect/.
 CPH = "/assets/connect/"
 CCATS = [("food", "Food"), ("housing", "Housing"), ("clothing", "Clothing"), ("family", "Family"),
@@ -297,7 +297,7 @@ def _org_html(o):
             f'<div class="eg-field"><b>Before you go <span class="dm-concept">Concept</span></b><p>{before}</p></div>'
             f'<div class="eg-contact"><button type="button" data-demo-msg="Demo only: this would call {phone} from your phone.">Call</button>{where}'
             f'<button type="button" class="cn-save" data-save="{oid}" aria-pressed="false">Save</button></div>'
-            f'<p class="cn-privacy">Saved resources stay on this phone. No account needed.</p></div></div>')
+            f'<p class="cn-privacy">Sample only: saves here reset when you leave this page.</p></div></div>')
 
 def connect_demo(pid="cn"):
     tabs = [("find", "Find help", False), ("saved", 'Saved <span class="cn-n" data-saved-n>0</span>', False),
@@ -312,11 +312,12 @@ def connect_demo(pid="cn"):
             '<input class="dm-search eg-search cn-search" type="search" placeholder="Search for food, rent help, coats, a clinic…" aria-label="Search resources">'
             f'<div class="dm-chips eg-filters cn-filters">{tiles}</div><div class="eg-grid">{cards}</div><p class="eg-empty" hidden>Nothing matches yet. Try another word, or call 211 for help.</p></div>'
             '<div class="eg-detail" data-dir-detail hidden><button type="button" class="eg-back" data-back>← Back to resources</button><div data-detail-body></div></div>')
-    saved = ('<p class="dm-cap" style="margin:0 0 10px">Saved on this phone only. Nothing is sent anywhere and no account is created.</p>'
-             '<ul class="dm-list" data-saved-list></ul><p class="cn-empty" data-saved-empty>Nothing saved yet. Tap <b>Save</b> on any resource to keep it here.</p>')
+    saved = ('<div class="cn-howsave"><p><b>In this sample,</b> saved resources are kept only while this page is open and reset when you leave or reload it.</p>'
+             '<p><b>At VYBX Live events today,</b> visitors can save resources without an account. Saves are kept in the browser on their own phone for that event, so they may be lost if browser data is cleared or a different phone or browser is used.</p></div>'
+             '<ul class="dm-list" data-saved-list></ul><p class="cn-empty" data-saved-empty>Nothing saved yet. Tap <b>Save</b> on any resource to add it here.</p>')
     srows = "".join(f'<li data-open="{i}"><div><b>{by[i][1]}</b><span>{by[i][4]} · {by[i][7]}</span></div><em>Open</em></li>' for i in ("harbor", "legal"))
-    safety = ('<div class="dm-safe cn-safe"><button type="button" class="dm-exit" data-demo-msg="Demo only: Quick exit would instantly replace this page with a neutral website.">Quick exit</button>'
-              '<p>No account, no sign-in and nothing saved about your visit. <span class="dm-concept">Concept</span> Quick exit leaves the page instantly.</p></div>'
+    safety = ('<div class="dm-safe cn-safe"><button type="button" class="dm-exit" data-quick-exit>Quick exit</button>'
+              '<p><span class="dm-concept">Concept</span> Quick exit leaves this page right away and opens a weather website. Browsing this guide doesn\'t require an account or sign-in.</p></div>'
               f'<ul class="dm-list" style="margin-top:12px">{srows}</ul>')
     partners = ('<ul class="dm-list"><li><div><b>Riverside Community Pantry</b><span>Extra Saturday hours through January</span></div><em>Updated today</em></li>'
                 '<li><div><b>Second Look Closet</b><span>Winter coats in all sizes now available</span></div><em>2 days ago</em></li>'
@@ -352,8 +353,9 @@ function sync(){d.querySelectorAll('[data-save]').forEach(function(b){var on=sav
 function selectTab(k){var t=d.querySelector('[role=tab][data-tab="'+k+'"]');if(t)t.click();}
 function open(id){body.innerHTML=tpl(id);list.hidden=true;det.hidden=false;if(phone)phone.innerHTML=tpl(id);selectTab('find');sync();}
 d.addEventListener('click',function(e){
+ var x=e.target.closest('[data-quick-exit]');if(x&&d.contains(x)){e.preventDefault();window.location.replace('https://weather.com/');return;}
  var m=e.target.closest('[data-demo-msg]');if(m&&d.contains(m)){e.preventDefault();say(m.getAttribute('data-demo-msg'));return;}
- var s=e.target.closest('[data-save]');if(s&&d.contains(s)){var id=s.getAttribute('data-save'),i=saved.indexOf(id);if(i>-1){saved.splice(i,1);say('Removed from saved resources.');}else{saved.push(id);say('Saved on this phone. No account needed.');}sync();return;}
+ var s=e.target.closest('[data-save]');if(s&&d.contains(s)){var id=s.getAttribute('data-save'),i=saved.indexOf(id);if(i>-1){saved.splice(i,1);say('Removed from saved resources.');}else{saved.push(id);say('Saved for this sample. Saves reset when you leave the page.');}sync();return;}
  var o=e.target.closest('[data-open]');if(o&&d.contains(o)){open(o.getAttribute('data-open'));}});
 var back=d.querySelector('[data-back]');if(back)back.addEventListener('click',function(){det.hidden=true;list.hidden=false;});
 var q=d.querySelector('.cn-search'),cat='',chips=d.querySelectorAll('.cn-filters button'),empty=d.querySelector('[data-dir-list] .eg-empty');

@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,600&family=Kaushan+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=b25792aa">
+<link rel="stylesheet" href="/assets/site.css?v=accc4ac0">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -245,8 +245,9 @@ function sync(){d.querySelectorAll('[data-save]').forEach(function(b){var on=sav
 function selectTab(k){var t=d.querySelector('[role=tab][data-tab="'+k+'"]');if(t)t.click();}
 function open(id){body.innerHTML=tpl(id);list.hidden=true;det.hidden=false;if(phone)phone.innerHTML=tpl(id);selectTab('find');sync();}
 d.addEventListener('click',function(e){
+ var x=e.target.closest('[data-quick-exit]');if(x&&d.contains(x)){e.preventDefault();window.location.replace('https://weather.com/');return;}
  var m=e.target.closest('[data-demo-msg]');if(m&&d.contains(m)){e.preventDefault();say(m.getAttribute('data-demo-msg'));return;}
- var s=e.target.closest('[data-save]');if(s&&d.contains(s)){var id=s.getAttribute('data-save'),i=saved.indexOf(id);if(i>-1){saved.splice(i,1);say('Removed from saved resources.');}else{saved.push(id);say('Saved on this phone. No account needed.');}sync();return;}
+ var s=e.target.closest('[data-save]');if(s&&d.contains(s)){var id=s.getAttribute('data-save'),i=saved.indexOf(id);if(i>-1){saved.splice(i,1);say('Removed from saved resources.');}else{saved.push(id);say('Saved for this sample. Saves reset when you leave the page.');}sync();return;}
  var o=e.target.closest('[data-open]');if(o&&d.contains(o)){open(o.getAttribute('data-open'));}});
 var back=d.querySelector('[data-back]');if(back)back.addEventListener('click',function(){det.hidden=true;list.hidden=false;});
 var q=d.querySelector('.cn-search'),cat='',chips=d.querySelectorAll('.cn-filters button'),empty=d.querySelector('[data-dir-list] .eg-empty');
