@@ -903,3 +903,6 @@ button.dm-tile:focus-visible { outline: 2px solid #6d3fd1; outline-offset: 2px; 
 .insights-bar .avail-tag { margin-right: auto; }
 .hero-proof span { white-space: nowrap; }
 @media (max-width: 860px) { .hero-proof span:first-child { white-space: normal; } }
+.foot-mail { margin-top: 10px; }
+.foot-mail a { color: #C7C9D6; }
+.foot-mail a:hover { color: #fff; }

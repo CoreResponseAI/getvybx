@@ -7,12 +7,12 @@
 //
 // Environment variables (Vercel project "getvybx"):
 //   RESEND_API_KEY    required. A Resend key with "Sending access" only, limited to getvybx.com.
-//   LEAD_TO           optional. Where leads go. Default: abdul@gocoreai.co
+//   LEAD_TO           optional. Where leads go. Default: abdul@getvybx.com
 //   LEAD_FROM         optional. Default: VYBX Website <notifications@getvybx.com>
 //   TURNSTILE_SECRET  optional. If set, a valid Cloudflare Turnstile token is required.
 
-// Public contact shown in error messages. Switch to support@getvybx.com only after inbound mail is verified.
-const PUBLIC_EMAIL = "abdul@gocoreai.co";
+// Shown in error messages so people can still reach us about a discovery call or event.
+const PUBLIC_EMAIL = "abdul@getvybx.com";
 const ALLOWED_HOSTS = [/^(www\.)?getvybx\.com$/, /^getvybx(-[a-z0-9-]+)?\.vercel\.app$/, /^localhost(:\d+)?$/];
 const SIZES = ["Under 100", "100–500", "500–2,000", "2,000+"];
 const SOLUTIONS = { live: "VYBX Live", engage: "VYBX Engage", connect: "VYBX Connect", unsure: "Not sure yet" };
@@ -148,7 +148,7 @@ module.exports = async (req, res) => {
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json", "Idempotency-Key": `lead-${lead.email}-${started}` },
       body: JSON.stringify({
         from: process.env.LEAD_FROM || "VYBX Website <notifications@getvybx.com>",
-        to: [process.env.LEAD_TO || "abdul@gocoreai.co"],
+        to: [process.env.LEAD_TO || "abdul@getvybx.com"],
         reply_to: lead.email,
         subject,
         html, text,

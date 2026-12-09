@@ -17,7 +17,8 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(HERE)
 COMPACT = "/assets/brand/compact/vybx-main-compact.png"
 SIGNIN = "https://live.getvybx.com/sign-in"
 CTA = "Schedule a Discovery Call"
-PUBLIC_EMAIL = "abdul@gocoreai.co"  # switch to support@getvybx.com only after inbound mail is verified
+# Public addresses (Google Workspace): business inquiries, general inquiries, technical support
+EMAIL_BIZ, EMAIL_INFO, EMAIL_SUPPORT = "abdul@getvybx.com", "info@getvybx.com", "support@getvybx.com"
 CSS_V = hashlib.md5(open(os.path.join(os.path.dirname(HERE), "assets", "site.css"), "rb").read()).hexdigest()[:8]
 SWOOSH = '<svg viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12 C 28 3, 66 1, 97 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'
 
@@ -142,6 +143,7 @@ def page(path, title, desc, body, current=None, noindex=False):
 <div class="who">
 <img src="{COMPACT}" alt="VYBX">
 <p>A d/b/a of Tayyab Group Inc. · Bristow, Virginia</p>
+<p class="foot-mail"><a href="mailto:{EMAIL_INFO}">{EMAIL_INFO}</a> · Support: <a href="mailto:{EMAIL_SUPPORT}">{EMAIL_SUPPORT}</a></p>
 <p style="margin-top:6px">© 2026 Tayyab Group Inc.</p>
 </div>
 <nav aria-label="Footer">
@@ -475,7 +477,7 @@ var f=document.querySelector('.lead-form');if(!f)return;
 f.elements.t.value=String(Date.now());
 var sol=(location.search.match(/[?&]solution=(live|engage|connect)/)||[])[1];if(sol&&f.elements.solution)f.elements.solution.value=sol;
 var st=f.querySelector('.form-status'),btn=f.querySelector('button[type=submit]'),label=btn.textContent;
-if(/[?&]form=error/.test(location.search)){st.textContent="Something went wrong. Please try again or email abdul@gocoreai.co.";st.className='form-status err';}
+if(/[?&]form=error/.test(location.search)){st.textContent="Something went wrong. Please try again or email abdul@getvybx.com.";st.className='form-status err';}
 function clearErr(){f.querySelectorAll('[aria-invalid]').forEach(function(el){el.removeAttribute('aria-invalid');});f.querySelectorAll('.f-err').forEach(function(el){el.remove();});}
 function showErr(name,msg){var el=f.elements[name];if(!el)return;el.setAttribute('aria-invalid','true');var p=document.createElement('span');p.className='f-err';p.textContent=msg;el.insertAdjacentElement('afterend',p);}
 f.addEventListener('submit',function(e){
@@ -489,10 +491,10 @@ f.addEventListener('submit',function(e){
   .then(function(j){
     if(j.ok){location.href='/thanks/?k='+f.elements.kind.value;return;}
     if(j.errors)Object.keys(j.errors).forEach(function(k){showErr(k,j.errors[k]);});
-    st.textContent=j.error||'Something went wrong. Please email abdul@gocoreai.co.';st.className='form-status err';
+    st.textContent=j.error||'Something went wrong. Please email abdul@getvybx.com.';st.className='form-status err';
     btn.disabled=false;btn.textContent=label;
   })
-  .catch(function(){st.textContent='Network error. Please try again or email abdul@gocoreai.co.';st.className='form-status err';btn.disabled=false;btn.textContent=label;});
+  .catch(function(){st.textContent='Network error. Please try again or email abdul@getvybx.com.';st.className='form-status err';btn.disabled=false;btn.textContent=label;});
 });
 })();</script>""".replace("REQ", req)
     return f"""<form class="lead-form" action="/api/lead" method="POST" novalidate>
@@ -634,7 +636,9 @@ contact = f"""
 <h2>What to expect.</h2>
 <ul class="list">{_li(["A conversation about your goals, audiences and timeline", "A look at the solution that fits, with a live demonstration", "A customized proposal, if it's a good fit"])}</ul>
 <div class="facts" style="margin-top:32px">
-<div><h3>Talk to us directly</h3><p>Abdul Tayyab, Founder<br><a class="text-link" href="mailto:abdul@gocoreai.co">abdul@gocoreai.co</a></p></div>
+<div><h3>Discovery calls &amp; business inquiries</h3><p>Abdul Tayyab, Founder<br><a class="text-link" href="mailto:{EMAIL_BIZ}">{EMAIL_BIZ}</a></p></div>
+<div><h3>General inquiries</h3><p><a class="text-link" href="mailto:{EMAIL_INFO}">{EMAIL_INFO}</a></p></div>
+<div><h3>Technical support</h3><p><a class="text-link" href="mailto:{EMAIL_SUPPORT}">{EMAIL_SUPPORT}</a></p></div>
 </div>
 <p class="org-signin">Already an organizer? <a href="{SIGNIN}">Sign in</a></p>
 </div>
