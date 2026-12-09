@@ -11,6 +11,8 @@
 //   LEAD_FROM         optional. Default: VYBX Website <notifications@getvybx.com>
 //   TURNSTILE_SECRET  optional. If set, a valid Cloudflare Turnstile token is required.
 
+// Public contact shown in error messages. Switch to support@getvybx.com only after inbound mail is verified.
+const PUBLIC_EMAIL = "abdul@gocoreai.co";
 const ALLOWED_HOSTS = [/^(www\.)?getvybx\.com$/, /^getvybx(-[a-z0-9-]+)?\.vercel\.app$/, /^localhost(:\d+)?$/];
 const SIZES = ["Under 100", "100–500", "500–2,000", "2,000+"];
 const SOLUTIONS = { live: "VYBX Live", engage: "VYBX Engage", connect: "VYBX Connect", unsure: "Not sure yet" };
@@ -126,7 +128,7 @@ module.exports = async (req, res) => {
   const key = process.env.RESEND_API_KEY;
   if (!key) {
     console.error("lead: RESEND_API_KEY is not set");
-    return reply(req, res, 503, { ok: false, error: "We couldn't send your request right now. Please email support@getvybx.com." });
+    return reply(req, res, 503, { ok: false, error: `We couldn't send your request right now. Please email ${PUBLIC_EMAIL}.` });
   }
 
   const contactRows = [["Name", lead.name], ["Organization", lead.organization], ["Email", lead.email], ["Phone", lead.phone || "—"]];
@@ -155,11 +157,11 @@ module.exports = async (req, res) => {
     });
     if (!r.ok) {
       console.error("lead: Resend error", r.status, (await r.text()).slice(0, 300));
-      return reply(req, res, 502, { ok: false, error: "We couldn't send your request right now. Please email support@getvybx.com." });
+      return reply(req, res, 502, { ok: false, error: `We couldn't send your request right now. Please email ${PUBLIC_EMAIL}.` });
     }
   } catch (e) {
     console.error("lead: Resend request failed", e && e.message);
-    return reply(req, res, 502, { ok: false, error: "We couldn't send your request right now. Please email support@getvybx.com." });
+    return reply(req, res, 502, { ok: false, error: `We couldn't send your request right now. Please email ${PUBLIC_EMAIL}.` });
   }
 
   console.log("lead: sent", { kind, org: lead.organization });

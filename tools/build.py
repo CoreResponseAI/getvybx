@@ -17,6 +17,7 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(HERE)
 COMPACT = "/assets/brand/compact/vybx-main-compact.png"
 SIGNIN = "https://live.getvybx.com/sign-in"
 CTA = "Schedule a Discovery Call"
+PUBLIC_EMAIL = "abdul@gocoreai.co"  # switch to support@getvybx.com only after inbound mail is verified
 CSS_V = hashlib.md5(open(os.path.join(os.path.dirname(HERE), "assets", "site.css"), "rb").read()).hexdigest()[:8]
 SWOOSH = '<svg viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12 C 28 3, 66 1, 97 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'
 
@@ -58,7 +59,7 @@ SOLUTIONS = [("/live/", "Live", "Events &amp; Destination Experiences"),
              ("/connect/", "Connect", "Community Resources &amp; Support")]
 
 
-def page(path, title, desc, body, current=None):
+def page(path, title, desc, body, current=None, noindex=False):
     def cur(h):
         return ' aria-current="page"' if h == current else ""
     sol_cur = ' aria-current="true"' if current in ("/live/", "/engage/", "/connect/") else ""
@@ -73,7 +74,7 @@ def page(path, title, desc, body, current=None):
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<link rel="canonical" href="https://www.getvybx.com{path}">
+{"<meta name=" + chr(34) + "robots" + chr(34) + " content=" + chr(34) + "noindex, follow" + chr(34) + ">" if noindex else "<link rel=" + chr(34) + "canonical" + chr(34) + " href=" + chr(34) + "https://www.getvybx.com" + path + chr(34) + ">"}
 <meta property="og:site_name" content="VYBX">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
@@ -173,10 +174,13 @@ def page(path, title, desc, body, current=None):
   var dd = document.querySelector('[data-dd]');
   if (dd) {{
     var b = dd.querySelector('button');
-    function open(v) {{ dd.classList.toggle('open', v); b.setAttribute('aria-expanded', v ? 'true' : 'false'); }}
+    function open(v) {{ dd.classList.toggle('open', v); if (v) dd.classList.remove('closed'); b.setAttribute('aria-expanded', v ? 'true' : 'false'); }}
+    document.addEventListener('keydown', function (e) {{ if (e.key === 'Escape' && (dd.classList.contains('open') || dd.matches(':hover'))) {{ open(false); dd.classList.add('closed'); }} }});
     b.addEventListener('click', function (e) {{ e.stopPropagation(); open(!dd.classList.contains('open')); }});
     document.addEventListener('click', function (e) {{ if (!dd.contains(e.target)) open(false); }});
-    dd.addEventListener('keydown', function (e) {{ if (e.key === 'Escape') {{ open(false); b.focus(); }} }});
+    dd.addEventListener('keydown', function (e) {{ if (e.key === 'Escape') {{ open(false); dd.classList.add('closed'); b.focus(); }} }});
+    dd.addEventListener('mouseleave', function () {{ dd.classList.remove('closed'); }});
+    dd.addEventListener('focusout', function (e) {{ if (!dd.contains(e.relatedTarget)) dd.classList.remove('closed'); }});
   }}
 }})();
 </script>
@@ -258,27 +262,28 @@ home = f"""
 <a class="btn" href="/contact/#call">{CTA}</a>
 <a class="btn-ghost" href="#solutions">Explore Our Solutions</a>
 </div>
+<p class="hero-proof"><span>Five active networking groups across three Northern Virginia organizations</span><span>NMSDC-certified MBE</span><span>Built and supported in Prince William County</span></p>
 </div>
 </section>
 {FX_JS}
+
+<section class="section sol3" id="solutions">
+<div class="wrap">
+<p class="eyebrow">Our solutions</p>
+<h2>Three solutions. One managed service.</h2>
+<div class="sol3-grid">
+<a class="sol-card c-live" href="/live/"><span class="sol-media"><img src="/assets/showcase/photos/hero.webp" width="1100" height="440" alt="Festival street with colorful market stalls" loading="lazy" decoding="async"><span class="sol-chip">Festival guide · Schedule · Map</span></span><h3 class="sname">Live</h3><p class="t">Events &amp; Destination Experiences</p><p class="d">For festivals, community events, towns, cities and tourism organizations. Help visitors find the schedule, vendors, food and local businesses, and get around with venue maps. Restaurant and attraction guides are planned.</p><span class="text-link">Explore Live →</span></a>
+<a class="sol-card c-engage" href="/engage/"><span class="sol-media"><img src="/assets/engage/handshake.webp" width="480" height="270" alt="Two business people shaking hands over a table" loading="lazy" decoding="async"><span class="sol-chip">Check in · Who&#39;s here · Directory</span></span><h3 class="sname">Engage</h3><p class="t">Membership &amp; Networking Engagement</p><p class="d">For chambers of commerce, business associations and professional groups. Help members find each other, build relationships, share opportunities and stay engaged.</p><span class="text-link">Explore Engage →</span></a>
+<a class="sol-card c-connect" href="/connect/"><span class="sol-media"><img src="/assets/engage/pantry.webp" width="480" height="270" alt="Jars of food staples on a pantry shelf" loading="lazy" decoding="async"><span class="sol-chip">Food · Housing · Clothing</span></span><h3 class="sname">Connect</h3><p class="t">Community Resources &amp; Support</p><p class="d">For nonprofits, local governments and coalitions. Help individuals and families find housing, food and clothing assistance, domestic violence support and other essential services.</p><span class="text-link">Explore Connect →</span></a>
+</div>
+<div class="insights-bar" id="insights"><h3 class="sname sname-sm">Insights</h3><span class="avail-tag">Planned</span><span class="d">Live and Engage include reporting today, such as check-in counts and meeting attendance. Combined reporting across all three solutions is planned.</span></div>
+</div>
+</section>
 
 <section class="showcase showcase-live" aria-label="Sample VYBX Live visitor experience">
 <div class="wrap">
 <p class="showcase-intro">See a {{{{PLAIN_VYBX}}}} Live festival experience, from the visitor's side.</p>
 {live_demo("hm")}
-</div>
-</section>
-
-<section class="section sol3" id="solutions">
-<div class="wrap">
-<p class="eyebrow">Our solutions</p>
-<h2>Three solutions. One managed platform.</h2>
-<div class="sol3-grid">
-<a class="sol-card c-live" href="/live/"><span class="sol-media"><img src="/assets/showcase/photos/hero.webp" width="1100" height="440" alt="Festival street with colorful market stalls" loading="lazy" decoding="async"><span class="sol-chip">Festival guide · Schedule · Map</span></span><h3 class="sname">Live</h3><p class="t">Events &amp; Destination Experiences</p><p class="d">For festivals, community events, towns, cities and tourism organizations. Help visitors discover events, local businesses, restaurants, landmarks and attractions.</p><span class="text-link">Explore Live →</span></a>
-<a class="sol-card c-engage" href="/engage/"><span class="sol-media"><img src="/assets/engage/handshake.webp" width="480" height="270" alt="Two business people shaking hands over a table" loading="lazy" decoding="async"><span class="sol-chip">Check in · Who&#39;s here · Directory</span></span><h3 class="sname">Engage</h3><p class="t">Membership &amp; Networking Engagement</p><p class="d">For chambers of commerce, business associations and professional groups. Help members find each other, build relationships, share opportunities and stay engaged.</p><span class="text-link">Explore Engage →</span></a>
-<a class="sol-card c-connect" href="/connect/"><span class="sol-media"><img src="/assets/engage/pantry.webp" width="480" height="270" alt="Jars of food staples on a pantry shelf" loading="lazy" decoding="async"><span class="sol-chip">Food · Housing · Clothing</span></span><h3 class="sname">Connect</h3><p class="t">Community Resources &amp; Support</p><p class="d">For nonprofits, local governments and coalitions. Help individuals and families find housing, food and clothing assistance, domestic violence support and other essential services.</p><span class="text-link">Explore Connect →</span></a>
-</div>
-<div class="insights-bar" id="insights"><h3 class="sname sname-sm">Insights</h3><span class="d">Shared reporting and analytics across all three solutions: see participation, engagement and impact in one place. Not a separate product, it's built in.</span></div>
 </div>
 </section>
 
@@ -362,6 +367,12 @@ how = f"""
 page("/how-it-works/", "How It Works — VYBX managed service", "Discover, configure, launch and manage: VYBX is a fully managed technology service, not just a software subscription.", how, current="/how-it-works/")
 
 # ---------------------------------------------------------------- Solution pages
+META = {
+    "/live/": "Branded festival and event experiences on every visitor's phone: schedules, vendors, maps and check-in, set up and managed for you. No app to download.",
+    "/engage/": "Meeting check-in, member directories, profiles, industry seats and attendance reporting for chambers and networking groups, set up and managed for you.",
+    "/connect/": "Help people find food, housing, clothing and support services without signing in, starting with resource spotlights at VYBX Live events.",
+}
+
 def solution(path, title, lockup, kicker, h1, lede, serves, problems, demo, ux, today, soon, roadmap, impl, faqs, slug, extra=""):
     serves_html = "".join(f"<li>{s}</li>" for s in serves)
     prob_html = "".join(f'<div class="prob"><h3>{a}</h3><p>{b}</p></div>' for a, b in problems)
@@ -419,7 +430,7 @@ def solution(path, title, lockup, kicker, h1, lede, serves, problems, demo, ux, 
 {closing("See it for your organization.", "Request a demonstration and we'll walk you through the experience with your goals in mind.", slug)}
 {DEMO_JS}{ENGAGE_JS}{CONNECT_JS}
 """
-    page(path, title, lede.replace("<", "").replace(">", "")[:160], body, current=path)
+    page(path, title, META[path], body, current=path)
 
 
 # ---- VYBX Live (production audit: vibe-events main 99b5607, Dec 8 2026)
@@ -464,7 +475,7 @@ var f=document.querySelector('.lead-form');if(!f)return;
 f.elements.t.value=String(Date.now());
 var sol=(location.search.match(/[?&]solution=(live|engage|connect)/)||[])[1];if(sol&&f.elements.solution)f.elements.solution.value=sol;
 var st=f.querySelector('.form-status'),btn=f.querySelector('button[type=submit]'),label=btn.textContent;
-if(/[?&]form=error/.test(location.search)){st.textContent="Something went wrong. Please try again or email support@getvybx.com.";st.className='form-status err';}
+if(/[?&]form=error/.test(location.search)){st.textContent="Something went wrong. Please try again or email abdul@gocoreai.co.";st.className='form-status err';}
 function clearErr(){f.querySelectorAll('[aria-invalid]').forEach(function(el){el.removeAttribute('aria-invalid');});f.querySelectorAll('.f-err').forEach(function(el){el.remove();});}
 function showErr(name,msg){var el=f.elements[name];if(!el)return;el.setAttribute('aria-invalid','true');var p=document.createElement('span');p.className='f-err';p.textContent=msg;el.insertAdjacentElement('afterend',p);}
 f.addEventListener('submit',function(e){
@@ -478,10 +489,10 @@ f.addEventListener('submit',function(e){
   .then(function(j){
     if(j.ok){location.href='/thanks/?k='+f.elements.kind.value;return;}
     if(j.errors)Object.keys(j.errors).forEach(function(k){showErr(k,j.errors[k]);});
-    st.textContent=j.error||'Something went wrong. Please email support@getvybx.com.';st.className='form-status err';
+    st.textContent=j.error||'Something went wrong. Please email abdul@gocoreai.co.';st.className='form-status err';
     btn.disabled=false;btn.textContent=label;
   })
-  .catch(function(){st.textContent='Network error. Please try again or email support@getvybx.com.';st.className='form-status err';btn.disabled=false;btn.textContent=label;});
+  .catch(function(){st.textContent='Network error. Please try again or email abdul@gocoreai.co.';st.className='form-status err';btn.disabled=false;btn.textContent=label;});
 });
 })();</script>""".replace("REQ", req)
     return f"""<form class="lead-form" action="/api/lead" method="POST" novalidate>
@@ -498,7 +509,7 @@ f.addEventListener('submit',function(e){
 solution(
     "/live/", "VYBX Live — Events & Destination Experiences", live(), "Events &amp; Destination Experiences",
     "Help every visitor find what makes your event, and your community, worth exploring.",
-    "One branded experience on every visitor's phone for your festival, town or destination: what's on, which local businesses to visit, where to eat, what to see and how to get around. No app to download. We set it up, launch it with you and keep it running.",
+    "One branded experience on every visitor's phone for your festival or community event: what's on, which vendors and local businesses to visit, where to find food and how to get around the venue. Restaurant and attraction guides for towns and destinations are planned. No app to download. We set it up, launch it with you and keep it running.",
     ["Festivals &amp; community events", "Conferences &amp; expos", "Towns &amp; cities", "Tourism &amp; destination organizations"],
     [("Visitors miss what's there", "Schedules, vendors and attractions are scattered across flyers, social posts and signs."),
      ("Check-in slows everyone down", "Lines at the gate, paper lists and no clear count of who came."),
@@ -606,7 +617,7 @@ work = f"""
 {closing("Want to see it with your content?", "We'll walk you through a demonstration built around your organization.")}
 {DEMO_JS}{ENGAGE_JS}{CONNECT_JS}
 """
-page("/work/", "Our Work & Demos — VYBX", "Interactive sample experiences for VYBX Live, Engage and Connect.", work, current="/work/")
+page("/work/", "Our Work & Demos — VYBX", "Try interactive sample experiences for VYBX Live, Engage and Connect, with a fictional festival, networking group and community resource guide.", work, current="/work/")
 
 # ---------------------------------------------------------------- Contact
 contact = f"""
@@ -624,7 +635,6 @@ contact = f"""
 <ul class="list">{_li(["A conversation about your goals, audiences and timeline", "A look at the solution that fits, with a live demonstration", "A customized proposal, if it's a good fit"])}</ul>
 <div class="facts" style="margin-top:32px">
 <div><h3>Talk to us directly</h3><p>Abdul Tayyab, Founder<br><a class="text-link" href="mailto:abdul@gocoreai.co">abdul@gocoreai.co</a></p></div>
-<div><h3>Support</h3><p><a class="text-link" href="mailto:support@getvybx.com">support@getvybx.com</a></p></div>
 </div>
 <p class="org-signin">Already an organizer? <a href="{SIGNIN}">Sign in</a></p>
 </div>
@@ -632,7 +642,7 @@ contact = f"""
 </div>
 </section>
 """
-page("/contact/", "Schedule a Discovery Call — VYBX", "Tell us about your organization and we'll set up a discovery call.", contact, current="/contact/")
+page("/contact/", "Schedule a Discovery Call — VYBX", "Schedule a discovery call with VYBX. Tell us about your organization and goals, and we'll show you how Live, Engage or Connect could work for you.", contact, current="/contact/")
 
 # ---------------------------------------------------------------- Thanks
 thanks = """
@@ -644,7 +654,7 @@ thanks = """
 </div>
 </section>
 """
-page("/thanks/", "Thanks — VYBX", "Thanks for reaching out.", thanks)
+page("/thanks/", "Thanks — VYBX", "Thanks for reaching out. We'll reply soon to set up next steps.", thanks, noindex=True)
 
 # ---------------------------------------------------------------- About
 about = f"""
@@ -685,5 +695,5 @@ nf = """
 </div>
 </section>
 """
-page("/404.html", "Page not found — VYBX", "The page you're looking for isn't here.", nf)
+page("/404.html", "Page not found — VYBX", "The page you're looking for isn't here.", nf, noindex=True)
 print("built")

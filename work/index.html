@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Our Work & Demos — VYBX</title>
-<meta name="description" content="Interactive sample experiences for VYBX Live, Engage and Connect.">
+<meta name="description" content="Try interactive sample experiences for VYBX Live, Engage and Connect, with a fictional festival, networking group and community resource guide.">
 <link rel="canonical" href="https://www.getvybx.com/work/">
 <meta property="og:site_name" content="VYBX">
 <meta property="og:title" content="Our Work & Demos — VYBX">
-<meta property="og:description" content="Interactive sample experiences for VYBX Live, Engage and Connect.">
+<meta property="og:description" content="Try interactive sample experiences for VYBX Live, Engage and Connect, with a fictional festival, networking group and community resource guide.">
 <meta property="og:url" content="https://www.getvybx.com/work/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://www.getvybx.com/og-image.png">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Our Work & Demos — VYBX">
-<meta name="twitter:description" content="Interactive sample experiences for VYBX Live, Engage and Connect.">
+<meta name="twitter:description" content="Try interactive sample experiences for VYBX Live, Engage and Connect, with a fictional festival, networking group and community resource guide.">
 <meta name="twitter:image" content="https://www.getvybx.com/og-image.png">
 <meta name="theme-color" content="#0A0814">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,600&family=Kaushan+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=accc4ac0">
+<link rel="stylesheet" href="/assets/site.css?v=10bd3560">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -234,10 +234,13 @@ sync();});})();</script>
   var dd = document.querySelector('[data-dd]');
   if (dd) {
     var b = dd.querySelector('button');
-    function open(v) { dd.classList.toggle('open', v); b.setAttribute('aria-expanded', v ? 'true' : 'false'); }
+    function open(v) { dd.classList.toggle('open', v); if (v) dd.classList.remove('closed'); b.setAttribute('aria-expanded', v ? 'true' : 'false'); }
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && (dd.classList.contains('open') || dd.matches(':hover'))) { open(false); dd.classList.add('closed'); } });
     b.addEventListener('click', function (e) { e.stopPropagation(); open(!dd.classList.contains('open')); });
     document.addEventListener('click', function (e) { if (!dd.contains(e.target)) open(false); });
-    dd.addEventListener('keydown', function (e) { if (e.key === 'Escape') { open(false); b.focus(); } });
+    dd.addEventListener('keydown', function (e) { if (e.key === 'Escape') { open(false); dd.classList.add('closed'); b.focus(); } });
+    dd.addEventListener('mouseleave', function () { dd.classList.remove('closed'); });
+    dd.addEventListener('focusout', function (e) { if (!dd.contains(e.relatedTarget)) dd.classList.remove('closed'); });
   }
 })();
 </script>

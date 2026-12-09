@@ -890,3 +890,16 @@ button.dm-tile:focus-visible { outline: 2px solid #6d3fd1; outline-offset: 2px; 
 }
 .cn-howsave { display: grid; gap: 8px; margin-bottom: 12px; padding: 12px 14px; background: #fff; border: 1px solid #e6e8ee; border-radius: 12px; }
 .cn-howsave p { font-size: 12.5px; color: #33363f; margin: 0; }
+.nav-dd.closed .nav-dd-menu { display: none !important; }
+.hero-proof { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 6px 0; font-size: 13.5px; color: rgba(255,255,255,.62); }
+.hero-proof span { display: inline-flex; align-items: center; }
+.hero-proof span + span::before { content: "·"; margin: 0 10px; color: rgba(255,255,255,.35); }
+@media (max-width: 860px) { .hero-proof { font-size: 12.5px; margin-top: 20px; } }
+.avail-tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); color: #cfd2e2; margin: 0 12px 0 10px; vertical-align: middle; }
+.hero-proof { display: block; max-width: 760px; margin-left: auto; margin-right: auto; line-height: 1.7; }
+.hero-proof span { display: inline; }
+.hero-proof span + span::before { margin: 0 8px; }
+@media (max-width: 860px) { .hero-proof { margin-left: 0; } }
+.insights-bar .avail-tag { margin-right: auto; }
+.hero-proof span { white-space: nowrap; }
+@media (max-width: 860px) { .hero-proof span:first-child { white-space: normal; } }
