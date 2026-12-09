@@ -65,4 +65,4 @@ Local copies in `assets/connect/` (Unsplash License; no recognizable faces). Sel
 
 ## Homepage Live card
 
-`assets/home/live-card.webp` is an image supplied by Abdul on Dec 9, 2026 (cropped to 1202x600). The Live showcase keeps `assets/showcase/photos/hero.webp`.
+`assets/home/live-card.webp` was created by Abdul with ChatGPT image generation and supplied on Dec 9, 2026 (cropped to 1202x600). The Live showcase keeps `assets/showcase/photos/hero.webp`.
